@@ -1,0 +1,88 @@
+---
+import Page from '../layouts/Page.astro';
+import { VIDEO_CALL_URL } from '../data/booking';
+import { SITE } from '../data/schema';
+
+const rows = [
+  ['Handyman – half day (up to ~4 hours)', 'from £140', 'Shelves, curtain poles, blinds, TV mounting, flat-pack, doors and the rest of the list'],
+  ['Handyman – full day', 'from £260', 'A long list, or one bigger job'],
+  ['Light fitting swapped', 'from £65', 'By our certified electrician, with certificate'],
+  ['New pendant or wall light', 'from £80', 'Holes made good afterwards'],
+  ['Extra socket', 'from £120', 'Including USB sockets'],
+  ['Outdoor light', 'from £90', ''],
+  ['Dripping tap, running toilet, leak', 'from £140', 'Half-day rate – usually several fixes in one visit. No gas work'],
+  ['Room painted (walls & ceiling)', 'from £260', 'Filling, sanding, two coats, dust sheets down'],
+  ['Hallway, stairs & landing painted', 'from £520', 'Usually two days'],
+  ['Skim plastering', 'from £260 a room', ''],
+  ['Kitchen splashback tiled', 'from £160', 'Tiles at cost'],
+  ['Carpet fitted', 'from £65 a room', 'Stairs & landing from £95'],
+  ['Carpet cleaning', 'from £45 a room', ''],
+  ['End of tenancy clean', 'studio £180 · 1-bed £220 · 2-bed £280', 'Carpets included, free re-clean if the agent flags anything within 48 hours'],
+  ['Garden tidy-up', 'from £95', 'Regular visits from £40'],
+  ['Small tree pruning', 'from £160', ''],
+  ['Visit to see the job', '£30', 'Comes off the bill if you go ahead. A video-call quote is free'],
+];
+const faqs = [
+  { q: 'How much does a handyman cost in London?', a: 'Most London handymen charge by the hour or the half day. At Fettle a half day (up to about four hours) is from £140 and a full day from £260, with materials at cost and no travel charge. Small electrical jobs are priced item by item, from £65.' },
+  { q: 'Is it cheaper to pay by the hour?', a: 'For one tiny job, sometimes – but most people have a list. A half day lets several jobs share one visit, so the cost per job usually ends up lower than paying an hourly minimum each time.' },
+  { q: 'Do London handymen charge for travel or the Congestion Charge?', a: 'Many do. Fettle doesn’t: there’s no travel charge anywhere we cover and we don’t pass on the Congestion Charge. For homes more than about 9 miles from Chelsea, work is booked as half-days or longer.' },
+  { q: 'How do I get an exact price?', a: 'Send a few photos or book a free 10-minute video call. We can usually give a fixed price there and then, and that price doesn’t change on the day unless you add work.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Handyman prices in London – 2026 guide', datePublished: '2026-12-02', dateModified: '2026-12-02', author: { '@type': 'Person', name: 'Ilia Koniukhovskii' }, publisher: { '@id': `${SITE}/#business` }, mainEntityOfPage: `${SITE}/handyman-prices-london` },
+];
+---
+
+<Page title="Handyman Prices in London (2026) – What Common Jobs Cost | Fettle London" description="Real 2026 London handyman prices: half day from £140, full day £260, light fittings from £65, end of tenancy cleans from £180. No travel charge, fixed price before we start.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Price guide · updated December 2026</p>
+      <h1>Handyman prices in London</h1>
+      <p class="lede">What common jobs actually cost in 2026 – our real prices, not a range plucked from the air. Every job gets a fixed price before we start.</p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      <div class="prose">
+        <h2>The short answer</h2>
+        <p>A London handyman typically charges by the hour, the half day or the day. Ours: <strong>half a day from £140</strong>, <strong>a full day from £260</strong>, materials at cost, and <strong>no travel charge</strong> anywhere we cover. Most small jobs fit into a half day, and several jobs can share one visit.</p>
+      </div>
+
+      <div class="area-section">
+        <h2>What common jobs cost</h2>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:16px">
+            <thead><tr><th style="text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink)">Job</th><th style="text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink)">Price</th><th style="text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink)">Notes</th></tr></thead>
+            <tbody>
+              {rows.map(([job, price, note]) => (
+                <tr><td style="padding:10px 8px;border-bottom:1px solid rgba(43,39,35,.15)"><strong>{job}</strong></td><td style="padding:10px 8px;border-bottom:1px solid rgba(43,39,35,.15);white-space:nowrap;color:var(--rust)">{price}</td><td style="padding:10px 8px;border-bottom:1px solid rgba(43,39,35,.15);color:var(--ink-60)">{note}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2>What changes the price</h2>
+        <p><strong>Access and walls.</strong> Lath and plaster or old brick takes longer to fix into than modern plasterboard. <strong>Materials.</strong> We charge them at cost and agree them first. <strong>Batching.</strong> One half-day visit for five small jobs costs far less than five separate call-outs. <strong>Distance.</strong> We don’t charge travel; for homes more than about 9 miles from Chelsea we book half-days or longer.</p>
+        <h2>How to keep the cost down</h2>
+        <p>Write the list before we come, take photos, and group jobs room by room. If you’d like the small things handled on a schedule, our <a href="/membership">home maintenance plans</a> start at £29 a month.</p>
+      </div>
+
+      <div class="area-section">
+        <h2>Questions</h2>
+        {faqs.map((f) => (
+          <details class="card" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:600">{f.q}</summary><p style="margin:10px 0 0">{f.a}</p></details>
+        ))}
+      </div>
+
+      <div class="area-section" style="text-align:center">
+        <p style="margin:0 0 18px;color:var(--ink-60)">Want an exact price? Show us the job on a free 10-minute video call.</p>
+        <p style="margin:0"><a class="btn primary" href={VIDEO_CALL_URL} target="_blank" rel="noopener">Book a free video call</a> &nbsp; <a class="btn secondary" href="/contact">Get a quote</a></p>
+      </div>
+    </div>
+  </section>
+</Page>

@@ -1814,6 +1814,7 @@ const FOOT_COLS = [
     links: [
       ...SERVICES.slice(5).map((s) => ({ label: s.name, href: `/services/${s.slug}` })),
       { label: 'How it works', href: '/how-it-works' },
+      { label: 'London price guide', href: '/handyman-prices-london' },
     ],
   },
   {

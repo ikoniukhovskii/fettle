@@ -6,6 +6,7 @@ import { SERVICES } from '../../../data/services';
 import { VIDEO_CALL_URL } from '../../../data/booking';
 import { areaSchema, GOOGLE_MAPS_URL } from '../../../data/schema';
 import { areaServicesForHood, areaServiceUrl } from '../../../data/area-services';
+import { jobsFor } from '../../../data/local-jobs';
 
 export function getStaticPaths() {
   return HOODS.map((hood) => ({ params: { region: hood.region, hood: hood.slug }, props: { hood } }));
@@ -22,11 +23,20 @@ const crumbs = [
   { name: region.name, url: `/areas/${region.slug}` },
   { name: hood.name, url },
 ];
+const recent = jobsFor(hood.slug, hood.near);
+const faqs = [
+  { q: `Do you charge for travel to ${hood.name}?`, a: travel.halfDayOnly ? `No travel charge. ${hood.name} is about ${travel.miles} miles from our base in Chelsea SW10, so we book work there as half-days or longer (small electrical jobs excepted).` : `No. ${hood.name} is about ${travel.miles} miles from our base in Chelsea SW10 – there's no travel charge and no Congestion Charge added.` },
+  { q: `How much does a handyman cost in ${hood.name}?`, a: `Half a day (up to about four hours) is from £140 and a full day from £260, with materials at cost. Most small jobs fit into a half day, and several jobs can share one visit. You get a fixed price before we start.` },
+  { q: `How quickly can you come to ${hood.name}?`, a: `Usually within the same week, Monday to Saturday, 8am–9pm. Send a few photos or book a free 10-minute video call and we can often price it there and then.` },
+  { q: `Do you do plumbing and electrics in ${hood.postcodes.join(' / ')}?`, a: `Yes – everyday plumbing by our own plumber (taps, toilets, leaks, showers – no gas work), and lights and sockets by our certified electrician. Painting, plastering, flooring, tiling, gardens and cleaning too.` },
+];
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const travelLine = travel.halfDayOnly ? 'No travel charge · half-days or longer (not for small electrical jobs)' : 'No travel charge';
 ---
 
 <Page title={hood.title} description={hood.description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(areaSchema({ name: hood.name, url, description: hood.description, postcodes: hood.postcodes, covers: hood.covers }, crumbs))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <section class="page-hero">
     <div class="wrap">
@@ -82,6 +92,22 @@ const travelLine = travel.halfDayOnly ? 'No travel charge · half-days or longer
         </div>
       </div>
 
+      {recent.jobs.length > 0 && (
+        <div class="area-section">
+          <h2>{recent.nearby ? `Recent jobs near ${hood.name}` : `Recent jobs in ${hood.name}`}</h2>
+          <p class="sub">{recent.nearby ? `A few of our latest jobs close to ${hood.name}.` : `Real work we’ve done in ${hood.name} lately.`}</p>
+          <div class="grid three">
+            {recent.jobs.map((j) => (
+              <div class="card">
+                <p class="eyebrow" style="margin:0 0 6px">{j.street} · {j.when}</p>
+                <h3>{j.title}</h3>
+                <p>{j.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div class="area-section">
         <h2>Everything we do in {hood.name}</h2>
         {local.length > 0 && (
@@ -92,6 +118,18 @@ const travelLine = travel.halfDayOnly ? 'No travel charge · half-days or longer
         <div class="svc-links">
           {SERVICES.map((s) => <a href={`/services/${s.slug}`}>{s.name} <span aria-hidden="true">→</span></a>)}
           <a href="/membership">Home maintenance membership <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="area-section">
+        <h2>Questions from {hood.name}</h2>
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <details class="card" style="margin-bottom:10px">
+              <summary style="cursor:pointer;font-weight:600">{f.q}</summary>
+              <p style="margin:10px 0 0">{f.a}</p>
+            </details>
+          ))}
         </div>
       </div>
 

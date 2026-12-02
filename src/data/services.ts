@@ -253,28 +253,6 @@ const ALL_SERVICES: Service[] = [
     },
   },
   {
-    slug: 'moving-help',
-    homeTitle: 'Moving help',
-    homeLine: 'Furniture taken apart and rebuilt, small moves, and the new place set up.',
-    name: 'Moving help',
-    title: 'Moving Help in London – Small Moves & Furniture Assembly | Fettle London',
-    description: 'Moving help across London: furniture taken apart and rebuilt, small moves in our van, and the new home set up with shelves, curtains and TV mounted. Free 10-minute video quote.',
-    h1: 'Moving help in London.',
-    lede: 'The hard part of moving, handled: furniture taken apart and rebuilt, small moves done carefully, and the new place set up so it feels like home on day one.',
-    jobs: [
-      { title: 'Furniture dismantling', text: 'Beds, wardrobes and tables taken apart carefully, with every fixing bagged and labelled.' },
-      { title: 'Small moves', text: 'Flats and rooms moved in our van, with furniture wrapped and carried with care.' },
-      { title: 'Rebuilding', text: 'Everything put back together and fixed to the wall where it should be.' },
-      { title: 'Setting up', text: 'Curtain poles, blinds, shelves, mirrors and TVs up in the new place.' },
-      { title: 'Leaving the old place', text: 'Holes filled, scuffs touched up and an end of tenancy clean if you need one.' },
-      { title: 'Heavy lifting', text: 'Single heavy items moved within the house or up the stairs.' },
-    ],
-    pricing: {
-      text: 'Moving help starts from £50 an hour for one of us with the van, or £65 an hour for two, with a two-hour minimum. Furniture assembly and setting up the new place are included at the same rate.',
-      pills: ['One person + van · £50/hr', 'Two people · £65/hr', 'Two-hour minimum', 'Insured'],
-    },
-  },
-  {
     slug: 'flooring-tiling',
     homeTitle: 'Flooring',
     homeLine: 'Creaky boards, skirting, thresholds and laminate laid.',
@@ -338,6 +316,6 @@ const ALL_SERVICES: Service[] = [
 const ORDER = [
   'handyman', 'painting-decorating', 'plastering', 'plumbing', 'electrical',
   'end-of-tenancy-cleaning', 'carpet-cleaning', 'carpet-fitting', 'flooring-tiling', 'tiling',
-  'fences-gardens', 'gardening', 'tree-surgery', 'moving-help', 'home-maintenance',
+  'fences-gardens', 'gardening', 'tree-surgery', 'home-maintenance',
 ];
 export const SERVICES: Service[] = ORDER.map((slug) => ALL_SERVICES.find((s) => s.slug === slug)!);

@@ -12,6 +12,7 @@ export interface Service {
   homeTitle: string;  // card title on the homepage (uses the phrase people search for)
   homeLine: string;
   pricing?: { text: string; pills: string[] }; // overrides the default half-day / full-day pricing block
+  guide?: { href: string; label: string };     // link to a related price guide page
 }
 
 export const AREAS: { region: string; places: string }[] = [
@@ -143,6 +144,7 @@ const ALL_SERVICES: Service[] = [
       text: 'Priced by the size of the property: a studio from £180, a one-bed from £220 and a two-bed from £280, with carpets included. Larger homes are quoted after a £30 visit, which comes off the cost when you go ahead. Repairs and touch-ups are agreed and priced with you before we start.',
       pills: ['Studio · from £180', '1-bed · from £220', '2-bed · from £280', 'Re-clean guarantee'],
     },
+    guide: { href: '/end-of-tenancy-cleaning-cost-london', label: 'End of tenancy cleaning cost in London – full guide' },
   },
   {
     slug: 'carpet-cleaning',

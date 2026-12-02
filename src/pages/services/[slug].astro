@@ -58,6 +58,7 @@ const local = areaServicesForService(service.slug).map((a) => ({ a, h: hoodBySlu
             </div>
           </>
         )}
+        {service.guide && <p><a href={service.guide.href}>{service.guide.label} →</a></p>}
 
         {local.length > 0 && (
           <>

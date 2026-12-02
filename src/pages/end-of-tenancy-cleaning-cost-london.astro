@@ -1,0 +1,104 @@
+---
+import Page from '../layouts/Page.astro';
+import { VIDEO_CALL_URL } from '../data/booking';
+import { SITE } from '../data/schema';
+
+const rows = [
+  ['Studio flat', 'from £180', 'Kitchen, bathroom, living/sleeping area and carpets'],
+  ['One-bedroom flat', 'from £220', 'Carpets included'],
+  ['Two-bedroom flat or house', 'from £280', 'Carpets included'],
+  ['Three bedrooms and larger', 'quoted', 'Free video call, or a £30 visit that comes off the bill'],
+  ['Extra carpet cleaning', 'from £45 a room', 'Rugs, stairs or rooms outside the main clean'],
+  ['Small repairs & touch-ups', 'agreed first', 'Usually fitted around the clean – half day from £140 if there’s a longer list'],
+];
+const faqs = [
+  { q: 'How much does an end of tenancy clean cost in London?', a: 'At Fettle a studio is from £180, a one-bedroom flat from £220 and a two-bedroom from £280, with carpets included. Bigger homes are priced on a free video call or a £30 visit that comes off the bill. There’s no travel charge.' },
+  { q: 'Are carpets included?', a: 'Yes. Carpet cleaning is part of the price for studios, one- and two-bedroom homes, so you don’t need to book a separate carpet cleaner. Extra rugs or rooms are from £45 each.' },
+  { q: 'What happens if the agent isn’t happy?', a: 'If your letting agent or landlord flags anything we cleaned within 48 hours, we come back and put it right free of charge. It helps to send us the check-out report or the agent’s email so we can go straight to the items listed.' },
+  { q: 'Can you fix small damage too?', a: 'Yes. Picture-hook and screw holes filled, scuffs touched up, loose handles and hinges tightened, a dripping tap or tired silicone redone. We agree and price these with you before we start, so you know the total up front.' },
+  { q: 'Do I need to be there?', a: 'No. Many tenants leave keys with the agent or a neighbour – just let us know how we’ll get in and where to leave the keys afterwards.' },
+  { q: 'When should I book?', a: 'As soon as you know your move-out date, and ideally for the day after the last of your things leave – an empty home cleans faster and better. Leave a day or two before the check-out inspection if you can.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'End of tenancy cleaning cost in London – 2026 guide', datePublished: '2026-12-02', dateModified: '2026-12-02', author: { '@type': 'Person', name: 'Ilia Koniukhovskii' }, publisher: { '@id': `${SITE}/#business` }, mainEntityOfPage: `${SITE}/end-of-tenancy-cleaning-cost-london` },
+];
+const cell = 'padding:10px 8px;border-bottom:1px solid rgba(43,39,35,.15)';
+const head = 'text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink)';
+---
+
+<Page title="End of Tenancy Cleaning Cost in London (2026) – By Flat Size | Fettle London" description="What an end of tenancy clean costs in London in 2026: studio from £180, 1-bed £220, 2-bed £280, carpets included, free re-clean within 48 hours. What agents check at check-out.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Price guide · updated December 2026</p>
+      <h1>End of tenancy cleaning cost in London</h1>
+      <p class="lede">What a proper move-out clean costs, what’s included, and what letting agents actually look at when they check the flat – so you can plan for your deposit, not hope for it.</p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      <div class="prose">
+        <h2>The short answer</h2>
+        <p>Our end of tenancy cleans are priced by the size of the home: <strong>a studio from £180</strong>, <strong>a one-bed from £220</strong> and <strong>a two-bed from £280</strong>. Carpets are included, there’s no travel charge, and if the agent or landlord flags anything we cleaned within 48 hours, <strong>we come back and re-clean it free</strong>.</p>
+        <p>The “from” price covers a home in normal lived-in condition. Things that add time – a heavily greased oven, a lot of limescale, or rooms still full of belongings – are mentioned up front, so the price you agree is the price you pay.</p>
+      </div>
+
+      <div class="area-section">
+        <h2>Prices by flat size</h2>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:16px">
+            <thead><tr><th style={head}>Home</th><th style={head}>Price</th><th style={head}>Notes</th></tr></thead>
+            <tbody>
+              {rows.map(([job, price, note]) => (
+                <tr><td style={cell}><strong>{job}</strong></td><td style={`${cell};white-space:nowrap;color:var(--rust)`}>{price}</td><td style={`${cell};color:var(--ink-60)`}>{note}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2>What’s included</h2>
+        <p><strong>Kitchen.</strong> Oven, hob and extractor degreased; inside the cupboards, drawers, fridge and freezer; appliances, worktops, sink and tiles wiped down. The oven is where most deposit deductions start, so it gets the most time.</p>
+        <p><strong>Bathrooms.</strong> Limescale taken off taps, shower screens and tiles; grout and sealant cleaned; toilet, basin and bath left spotless. London’s hard water means limescale is the second thing agents look for.</p>
+        <p><strong>Every room.</strong> Skirting boards, doors and door frames, light switches and sockets, windowsills, radiators and inside wardrobes – dusted, wiped and vacuumed. Hard floors mopped.</p>
+        <p><strong>Carpets.</strong> Deep cleaned as part of the job, so there’s no second company to book and no second key handover.</p>
+
+        <h2>What letting agents check</h2>
+        <p>Check-out inspections compare the flat against the inventory taken when you moved in. In practice the same things come up again and again:</p>
+        <ul>
+          <li>Grease inside the oven, on the hob and on the extractor filter</li>
+          <li>Limescale and mould on taps, screens, grout and silicone</li>
+          <li>Dust on skirting boards, door tops and light fittings</li>
+          <li>Marks and stains on carpets</li>
+          <li>Holes from picture hooks, scuffs on walls and loose fittings</li>
+          <li>Inside of the fridge, freezer and kitchen cupboards</li>
+        </ul>
+        <p>Cleaning only deals with the first five lines of that list. The last items are small repairs, and they’re where a cleaning-only company can’t help.</p>
+
+        <h2>Clean plus repairs, in one visit</h2>
+        <p>Because we’re a handyman firm as well as cleaners, we can fill picture-hook holes, touch up scuffed paint, tighten handles and hinges, re-do tired silicone or fix a dripping tap while the clean is going on. These are priced and agreed with you before we start. For a longer list, our handyman half day is from £140 and a full day from £260, with materials at cost. (We do plumbing, but no gas work.)</p>
+
+        <h2>How to keep the cost down</h2>
+        <p>Book the clean for after your things have gone – an empty flat is quicker to clean and easier to check. Defrost the freezer the day before. Send us the check-in inventory or the agent’s email if you have it, so we know what matters. And if you’ve got a few small repairs, mention them when you book so they share the same visit instead of needing a second one.</p>
+
+        <h2>Landlords and agents</h2>
+        <p>If you manage several flats, we can turn a property round between tenancies – clean, repairs and touch-ups – on one booking. See <a href="/trade">our page for landlords and agents</a>. For the rest of our prices, the <a href="/handyman-prices-london">London handyman price guide</a> has the full list, and the <a href="/services/end-of-tenancy-cleaning">end of tenancy cleaning</a> page covers the service itself.</p>
+      </div>
+
+      <div class="area-section">
+        <h2>Questions</h2>
+        {faqs.map((f) => (
+          <details class="card" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:600">{f.q}</summary><p style="margin:10px 0 0">{f.a}</p></details>
+        ))}
+      </div>
+
+      <div class="area-section" style="text-align:center">
+        <p style="margin:0 0 18px;color:var(--ink-60)">Moving out soon? Show us the flat on a free 10-minute video call and get a fixed price. We work Monday to Saturday, 8am–9pm.</p>
+        <p style="margin:0"><a class="btn primary" href={VIDEO_CALL_URL} target="_blank" rel="noopener">Book a free video call</a> &nbsp; <a class="btn secondary" href="/contact">Get a quote</a></p>
+      </div>
+    </div>
+  </section>
+</Page>

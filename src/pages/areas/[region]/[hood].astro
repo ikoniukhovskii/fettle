@@ -4,7 +4,7 @@ import CoverageMap from '../../../components/CoverageMap.astro';
 import { HOODS, regionOf, hoodUrl, hoodBySlug, hoodTravel } from '../../../data/areas';
 import { SERVICES } from '../../../data/services';
 import { VIDEO_CALL_URL } from '../../../data/booking';
-import { areaSchema } from '../../../data/schema';
+import { areaSchema, GOOGLE_MAPS_URL } from '../../../data/schema';
 import { areaServicesForHood, areaServiceUrl } from '../../../data/area-services';
 
 export function getStaticPaths() {
@@ -41,6 +41,7 @@ const travelLine = travel.halfDayOnly ? 'No travel charge · half-days or longer
         <span class="pill"><span class="dot"></span>{travel.miles} miles from our base</span>
         <span class="pill"><span class="dot"></span>{travelLine}</span>
         <span class="pill"><span class="dot"></span>Same faces every visit</span>
+        <a class="pill" href={GOOGLE_MAPS_URL} target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="dot"></span>Fettle London on Google Maps ↗</a>
       </div>
     </div>
   </section>

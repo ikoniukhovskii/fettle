@@ -24,7 +24,7 @@ export const BUSINESS_SCHEMA = {
   email: 'hello@fettlelondon.com',
   priceRange: '£30–£520',
   currenciesAccepted: 'GBP',
-  address: { '@type': 'PostalAddress', streetAddress: '356A Fulham Road', addressLocality: 'London', postalCode: 'SW10 9UH', addressCountry: 'GB' },
+  address: { '@type': 'PostalAddress', addressLocality: 'London', postalCode: 'SW10 9UH', addressCountry: 'GB' },
   geo: { '@type': 'GeoCoordinates', latitude: 51.4835, longitude: -0.183 },
   areaServed: AREAS.flatMap((a) => [a.region, ...a.places.split(', ')]).map((name) => ({ '@type': 'Place', name })),
   sameAs: [FACEBOOK_URL, INSTAGRAM_URL, GOOGLE_PROFILE_URL, GOOGLE_MAPS_URL],

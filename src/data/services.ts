@@ -62,6 +62,7 @@ const ALL_SERVICES: Service[] = [
       { title: 'Touch-ups', text: 'Scuffs, marks and patches after a move or before a sale.' },
       { title: 'Exterior woodwork', text: 'Window frames, doors and fences painted to stand up to the weather.' },
     ],
+    guide: { href: '/cost-to-paint-a-room-london', label: 'Cost to paint a room in London – full price guide' },
   },
   {
     slug: 'plastering',

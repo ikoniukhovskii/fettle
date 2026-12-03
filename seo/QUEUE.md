@@ -5,7 +5,7 @@
 ## Guides (new pages, linked from the footer "London price guide" page and relevant service pages)
 - [x] /handyman-prices-london – London handyman price guide (2 Dec 2026)
 - [x] /end-of-tenancy-cleaning-cost-london – what an end of tenancy clean costs in London, by flat size, what agents check (2 Dec 2026)
-- [ ] /cost-to-paint-a-room-london – room, hallway/stairs, what's included, how long it takes
+- [x] /cost-to-paint-a-room-london – room, hallway/stairs, what's included, how long it takes (3 Dec 2026)
 - [ ] /electrician-cost-light-fitting-london – light swap, pendant, socket prices, certificates explained
 - [ ] /tv-mounting-cost-london – wall types (brick, plasterboard, lath & plaster), hiding cables, price
 - [ ] /carpet-fitting-cost-london – per room, stairs, underlay, gripper

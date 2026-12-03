@@ -1,0 +1,102 @@
+---
+import Page from '../layouts/Page.astro';
+import { VIDEO_CALL_URL } from '../data/booking';
+import { SITE } from '../data/schema';
+
+const rows = [
+  ['Room painted – walls & ceiling', 'from £260', 'About a day for a typical room: filling, sanding, two coats, dust sheets down'],
+  ['Hallway, stairs & landing', 'from £520', 'Usually two days – high walls, lots of woodwork and cutting-in'],
+  ['Touch-ups, a feature wall or a few doors', 'from £140', 'Half-day rate – often shared with other small jobs on the list'],
+  ['Skim plastering before painting', 'from £260 a room', 'Only if the walls really need it – new plaster then needs time to dry'],
+  ['Paint and materials', 'at cost', 'Agreed with you first, or we use paint you’ve already bought'],
+  ['Visit to see the job', '£30', 'Comes off the bill if you go ahead. A video-call quote is free'],
+];
+const faqs = [
+  { q: 'How much does it cost to paint a room in London?', a: 'At Fettle, painting the walls and ceiling of a typical room is from £260 – about a full day’s work including filling, sanding and two coats. Paint is charged at cost and there’s no travel charge. A hallway, stairs and landing is from £520 and usually takes two days.' },
+  { q: 'Is paint included in the price?', a: 'Paint and materials are charged at cost on top of the labour price, and agreed with you before we start. If you’ve already chosen and bought your paint, we’re happy to use it.' },
+  { q: 'How long does it take to paint a room?', a: 'Most bedrooms and living rooms take about a day for walls and ceiling with two coats. Woodwork, lots of filling, dark colours being covered or very high ceilings can add time, and we tell you that when we quote.' },
+  { q: 'Do I need to move the furniture out?', a: 'No. We move furniture into the middle of the room, cover it and the floor with dust sheets, and put everything back afterwards. Clearing small ornaments, pictures and anything fragile beforehand does speed things up.' },
+  { q: 'Can you paint a room the same day you fix the walls?', a: 'Small fills and patches can usually be sanded and painted the same day. Freshly skimmed plaster is different – it has to dry out before it’s painted, so skimming and painting are planned as separate visits.' },
+  { q: 'How do I get an exact price?', a: 'Send a few photos or book a free 10-minute video call and walk us round the room. We can usually give a fixed price there and then, and it doesn’t change on the day unless you add work.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'How much does it cost to paint a room in London? – 2026 guide', datePublished: '2026-12-03', dateModified: '2026-12-03', author: { '@type': 'Person', name: 'Ilia Koniukhovskii' }, publisher: { '@id': `${SITE}/#business` }, mainEntityOfPage: `${SITE}/cost-to-paint-a-room-london` },
+];
+const cell = 'padding:10px 8px;border-bottom:1px solid rgba(43,39,35,.15)';
+const head = 'text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink)';
+---
+
+<Page title="Cost to Paint a Room in London (2026) – Prices & Timings | Fettle London" description="What it costs to paint a room in London in 2026: walls and ceiling from £260, hallway, stairs and landing from £520, paint at cost, no travel charge. What’s included and how long it takes.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Price guide · updated December 2026</p>
+      <h1>How much does it cost to paint a room in London?</h1>
+      <p class="lede">Our real prices for painting a room, a hallway or the stairs – what’s included, how long it takes, and what makes one job cost more than another.</p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      <div class="prose">
+        <h2>The short answer</h2>
+        <p>Painting the walls and ceiling of a typical room costs <strong>from £260</strong> with us – that’s a full day’s work including the prep and two coats. A <strong>hallway, stairs and landing is from £520</strong> and usually takes two days. Paint is charged <strong>at cost</strong>, there’s <strong>no travel charge</strong>, and you get a fixed price before we start.</p>
+        <p>Smaller jobs – a feature wall, scuffed skirting, a couple of doors, touch-ups before a sale or a check-out – fit into our half-day rate, from £140, and can share the visit with anything else on your list.</p>
+      </div>
+
+      <div class="area-section">
+        <h2>Painting prices at a glance</h2>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:16px">
+            <thead><tr><th style={head}>Job</th><th style={head}>Price</th><th style={head}>Notes</th></tr></thead>
+            <tbody>
+              {rows.map(([job, price, note]) => (
+                <tr><td style={cell}><strong>{job}</strong></td><td style={`${cell};white-space:nowrap;color:var(--rust)`}>{price}</td><td style={`${cell};color:var(--ink-60)`}>{note}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2>What’s included</h2>
+        <p><strong>Protection.</strong> Furniture moved to the middle of the room and covered, floors sheeted, sockets and switches masked or loosened so we can paint behind them.</p>
+        <p><strong>Prep.</strong> Cracks, nail holes and dents filled; walls lightly sanded; flaking paint scraped back. Prep is most of what separates a neat finish from a tired one, so it’s never skipped to save time.</p>
+        <p><strong>Two coats.</strong> Ceiling first, then walls, with clean cutting-in along the ceiling line, skirting and frames. Going over a much darker colour sometimes needs a third coat, and we’ll say so when we quote.</p>
+        <p><strong>Clear-up.</strong> Sheets lifted, furniture put back, and no drips on the floor.</p>
+
+        <h2>What changes the price</h2>
+        <p><strong>Size and height.</strong> A big Victorian front room with a high ceiling takes longer than a modern bedroom. Stairwells need ladders and platforms, which is why a hallway, stairs and landing is usually two days.</p>
+        <p><strong>Condition of the walls.</strong> A few picture-hook holes are part of normal prep. Lots of cracking, blown plaster or old wallpaper to strip adds time. If the walls really need it, skim plastering is from £260 a room – and fresh plaster has to dry out and take a mist coat before it’s painted, so that’s a separate visit.</p>
+        <p><strong>Woodwork.</strong> Skirting, doors, frames, window boards and banisters take longer per square metre than walls, because they need sanding, filling and careful brushwork. Tell us what you want doing and it goes into the quote.</p>
+        <p><strong>Period details.</strong> Cornicing, ceiling roses, panelling and picture rails look wonderful painted well and dreadful painted quickly. They’re worth the extra time.</p>
+        <p><strong>Paint.</strong> Trade paint and designer brands vary a lot in price. We charge materials at cost and agree them with you first – or use paint you’ve already chosen.</p>
+
+        <h2>How long it takes</h2>
+        <p>For most bedrooms and living rooms: about a day for walls and ceiling. Add woodwork and it can stretch to a second day. A hallway, stairs and landing: usually two days. A whole flat is planned room by room so you can keep living in it – the rooms we’re not working in stay usable.</p>
+
+        <h2>How to keep the cost down</h2>
+        <p>Clear pictures, ornaments and anything fragile before we arrive. Decide colours in advance – a few test patches on the wall, looked at in daylight and at night, save a lot of second-guessing on the day. Group the painting with other small jobs: if a shelf is going up or a light is being moved, do that first, so the holes and patches are painted over in the same visit rather than touched up later. Electrical work is done by our certified electrician and the walls made good by our own team, so there’s nothing left for you to tidy.</p>
+
+        <h2>Painting between tenancies</h2>
+        <p>Landlords and agents often want a room or a whole flat freshened up between tenants. We can combine painting with our <a href="/end-of-tenancy-cleaning-cost-london">end of tenancy clean</a> and small repairs on one booking – see <a href="/trade">our page for landlords and agents</a>.</p>
+
+        <h2>More from Fettle</h2>
+        <p>The <a href="/services/painting-decorating">painting and decorating</a> page covers the service itself, and the <a href="/handyman-prices-london">London handyman price guide</a> lists our prices for everything else. We work Monday to Saturday, 8am–9pm, and we’re fully insured.</p>
+      </div>
+
+      <div class="area-section">
+        <h2>Questions</h2>
+        {faqs.map((f) => (
+          <details class="card" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:600">{f.q}</summary><p style="margin:10px 0 0">{f.a}</p></details>
+        ))}
+      </div>
+
+      <div class="area-section" style="text-align:center">
+        <p style="margin:0 0 18px;color:var(--ink-60)">Want an exact price? Walk us round the room on a free 10-minute video call and get a fixed quote.</p>
+        <p style="margin:0"><a class="btn primary" href={VIDEO_CALL_URL} target="_blank" rel="noopener">Book a free video call</a> &nbsp; <a class="btn secondary" href="/contact">Get a quote</a></p>
+      </div>
+    </div>
+  </section>
+</Page>

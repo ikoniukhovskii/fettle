@@ -1,0 +1,101 @@
+---
+import Page from '../layouts/Page.astro';
+import { VIDEO_CALL_URL } from '../data/booking';
+import { SITE } from '../data/schema';
+
+const rows = [
+  ['Light fitting swapped', 'from £65', 'Old fitting taken down, new one wired onto the existing point and tested'],
+  ['New pendant or wall light', 'from £80', 'A light where there wasn’t one – wiring run, holes and chases made good'],
+  ['Outdoor light', 'from £90', 'Porch, garden or path light, weatherproof fitting'],
+  ['Extra socket', 'from £120', 'Including USB sockets – wiring and making good included'],
+  ['Several items in one visit', 'priced item by item', 'No half-day minimum for electrical jobs – you know the total before we start'],
+  ['Visit to see the job', '£30', 'Comes off the bill if you go ahead. A video-call quote is free'],
+];
+const faqs = [
+  { q: 'How much does an electrician charge to change a light fitting in London?', a: 'At Fettle, swapping a light fitting on an existing point is from £65, done by our certified electrician and tested afterwards. A new pendant or wall light where there wasn’t one before is from £80, including making good. There’s no travel charge and no half-day minimum for electrical jobs.' },
+  { q: 'How much does it cost to add a socket?', a: 'An extra socket, including USB sockets, is from £120 with us. That covers the wiring, the socket itself and filling and painting the wall afterwards, so there’s nothing left for you to tidy.' },
+  { q: 'Will I get a certificate?', a: 'Yes. Our electrician works to the wiring regulations (BS 7671) and you get a certificate for the work. Keep it with your home’s paperwork – buyers’ solicitors, landlords and insurers sometimes ask for it.' },
+  { q: 'Can a handyman change a light fitting?', a: 'At Fettle, all electrical work – even a straight swap of a light fitting – is done by our certified electrician, not by a general handyman. The rest of our team then fills, sands and paints around it, so one booking covers the whole job.' },
+  { q: 'Do I need to buy the light fitting myself?', a: 'You can – most people choose their own lights, and we’re happy to fit them. If you’d like us to supply fittings, bulbs or accessories, they’re charged at cost and agreed with you first.' },
+  { q: 'How do I get an exact price?', a: 'Send a few photos of the room, the ceiling and the fittings you’ve chosen, or book a free 10-minute video call. We can usually give a fixed price there and then, and it doesn’t change on the day unless you add work.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'What does an electrician cost for lights and sockets in London? – 2026 guide', datePublished: '2026-12-04', dateModified: '2026-12-04', author: { '@type': 'Person', name: 'Ilia Koniukhovskii' }, publisher: { '@id': `${SITE}/#business` }, mainEntityOfPage: `${SITE}/electrician-cost-light-fitting-london` },
+];
+const cell = 'padding:10px 8px;border-bottom:1px solid rgba(43,39,35,.15)';
+const head = 'text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink)';
+---
+
+<Page title="Electrician Cost for Lights & Sockets in London (2026) | Fettle London" description="What an electrician costs in London in 2026: light fitting swapped from £65, new pendant or wall light from £80, extra socket from £120. Certified electrician, certificate included, no travel charge.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Price guide · updated December 2026</p>
+      <h1>What does an electrician cost for lights and sockets in London?</h1>
+      <p class="lede">Our real prices for swapping a light, adding a new one or putting in an extra socket – plus what the certificate is for and what makes one job cost more than another.</p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      <div class="prose">
+        <h2>The short answer</h2>
+        <p>With us, <strong>swapping a light fitting is from £65</strong>, a <strong>new pendant or wall light from £80</strong>, an <strong>outdoor light from £90</strong> and an <strong>extra socket from £120</strong>. That includes the wiring, testing and making good the wall or ceiling afterwards. The work is done by our <strong>certified electrician</strong>, you get a certificate, and there’s <strong>no travel charge</strong>.</p>
+        <p>Unlike our general handyman work, electrical jobs have <strong>no half-day minimum</strong>. One light swap is priced as one light swap; three lights and two sockets are priced item by item, and you know the total before we start.</p>
+      </div>
+
+      <div class="area-section">
+        <h2>Lighting and socket prices at a glance</h2>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:16px">
+            <thead><tr><th style={head}>Job</th><th style={head}>Price</th><th style={head}>Notes</th></tr></thead>
+            <tbody>
+              {rows.map(([job, price, note]) => (
+                <tr><td style={cell}><strong>{job}</strong></td><td style={`${cell};white-space:nowrap;color:var(--rust)`}>{price}</td><td style={`${cell};color:var(--ink-60)`}>{note}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2>Swapping a light vs fitting a new one</h2>
+        <p><strong>A swap</strong> is the simplest job: there’s already a light in that spot, so the old fitting comes down and the new one goes up on the same wiring. Most swaps are quick, which is why they start at £65.</p>
+        <p><strong>A new light</strong> – a pendant over the dining table, a pair of wall lights either side of the bed – means running a cable from an existing circuit to a place where there wasn’t a light before. That involves lifting a floorboard or opening a small chase in the wall or ceiling, then filling and painting it once the light is in. That’s why it starts at £80 rather than £65.</p>
+
+        <h2>Adding sockets</h2>
+        <p>Many London flats, especially in converted period houses, simply don’t have enough sockets – or have them in the wrong places once the furniture is in. An extra socket, from £120, is usually taken from an existing circuit nearby, so it doesn’t mean rewiring the room. USB sockets cost the same to fit and save a drawer full of plugs. Swapping tired old sockets and switches for new ones is quick work, and we’ll price it with the rest of the list.</p>
+
+        <h2>What changes the price</h2>
+        <p><strong>Ceilings and walls.</strong> Victorian and Edwardian houses often have lath and plaster ceilings, which need more care to fix into and to make good than modern plasterboard. Solid brick walls take longer to chase than stud walls.</p>
+        <p><strong>Heavy or complicated fittings.</strong> A large chandelier or a fitting that needs a lot of assembly takes longer than a simple pendant. Send us the product link and we’ll price it properly.</p>
+        <p><strong>Bathrooms and outdoors.</strong> Lights near a bath or shower, and lights outside, need fittings rated for water. If the one you’ve chosen isn’t suitable for where it’s going, we’ll tell you before we start rather than fit it anyway.</p>
+        <p><strong>Dimmers and smart switches.</strong> Not every LED bulb dims smoothly on every dimmer, and many older homes have no neutral wire at the switch, which some smart switches need. Tell us what you’ve bought and we’ll check it will work in your home before the visit.</p>
+        <p><strong>Bigger electrical work.</strong> This guide covers lights, sockets and switches. A full rewire, a new consumer unit or new circuits are a different kind of job – mention them on the call and we’ll tell you honestly whether it’s one for us.</p>
+
+        <h2>Certificates explained</h2>
+        <p>Our electrician works to the UK wiring regulations, <strong>BS 7671</strong>, tests the work when it’s finished and gives you a <strong>certificate</strong> for it. It records what was done, by whom, and that it was tested and safe when it was handed over.</p>
+        <p>It’s worth keeping. When you sell, buyers’ solicitors often ask about electrical work done in the home. Insurers can ask too. And if you’re a landlord, it’s part of showing that electrical work in the property was done properly – a useful companion to the periodic safety report landlords in England need for rented homes.</p>
+
+        <h2>How to keep the cost down</h2>
+        <p>Do all the electrics in one visit – a swap in the hall, two wall lights in the bedroom and a socket behind the TV cost less together than as three separate call-outs. Have your fittings delivered before the day and check they’re complete. And if you’re also painting, do the electrics first so the chases and holes are painted over in the same job: our own team makes good after the electrician, so the walls are left ready. See the <a href="/cost-to-paint-a-room-london">cost to paint a room in London</a>.</p>
+
+        <h2>More from Fettle</h2>
+        <p>The <a href="/services/electrical">lighting and sockets</a> page covers the service itself, and the <a href="/handyman-prices-london">London handyman price guide</a> lists our prices for everything else. We also do everyday plumbing – but no gas work. We work Monday to Saturday, 8am–9pm, and we’re fully insured.</p>
+      </div>
+
+      <div class="area-section">
+        <h2>Questions</h2>
+        {faqs.map((f) => (
+          <details class="card" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:600">{f.q}</summary><p style="margin:10px 0 0">{f.a}</p></details>
+        ))}
+      </div>
+
+      <div class="area-section" style="text-align:center">
+        <p style="margin:0 0 18px;color:var(--ink-60)">Want an exact price? Show us the room and the fittings on a free 10-minute video call and get a fixed quote.</p>
+        <p style="margin:0"><a class="btn primary" href={VIDEO_CALL_URL} target="_blank" rel="noopener">Book a free video call</a> &nbsp; <a class="btn secondary" href="/contact">Get a quote</a></p>
+      </div>
+    </div>
+  </section>
+</Page>

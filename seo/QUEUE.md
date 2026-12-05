@@ -7,7 +7,7 @@
 - [x] /end-of-tenancy-cleaning-cost-london – what an end of tenancy clean costs in London, by flat size, what agents check (2 Dec 2026)
 - [x] /cost-to-paint-a-room-london – room, hallway/stairs, what's included, how long it takes (3 Dec 2026)
 - [x] /electrician-cost-light-fitting-london – light swap, pendant, socket prices, certificates explained (4 Dec 2026)
-- [ ] /tv-mounting-cost-london – wall types (brick, plasterboard, lath & plaster), hiding cables, price
+- [x] /tv-mounting-cost-london – wall types (brick, plasterboard, lath & plaster), hiding cables, price (5 Dec 2026)
 - [ ] /carpet-fitting-cost-london – per room, stairs, underlay, gripper
 - [ ] /landlord-maintenance-checklist-london – between-tenancy checklist (links to /trade)
 - [ ] /bleed-a-radiator-guide – step-by-step how-to (links to plumbing service)

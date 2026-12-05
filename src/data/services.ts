@@ -44,6 +44,7 @@ const ALL_SERVICES: Service[] = [
       { title: 'Small repairs', text: 'Loose boards, broken catches, draughty gaps and the rest of the odd jobs.' },
       { title: 'Draught-proofing', text: 'Doors and windows sealed so the heat stays in.' },
     ],
+    guide: { href: '/tv-mounting-cost-london', label: 'TV mounting cost in London – full price guide' },
   },
   {
     slug: 'painting-decorating',

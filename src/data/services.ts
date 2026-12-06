@@ -193,6 +193,7 @@ const ALL_SERVICES: Service[] = [
       text: 'Fitting starts from £65 for a standard room and from £95 for stairs and a landing, with gripper and underlay fitting included. Bring your own carpet or we can source it at cost. Measured on a free video call or a £30 visit that comes off the job.',
       pills: ['Room · from £65', 'Stairs & landing · from £95', 'Old carpet lifted', 'Insured'],
     },
+    guide: { href: '/carpet-fitting-cost-london', label: 'Carpet fitting cost in London – full price guide' },
   },
   {
     slug: 'fences-gardens',

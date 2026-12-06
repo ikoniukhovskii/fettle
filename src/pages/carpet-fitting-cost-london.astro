@@ -1,0 +1,97 @@
+---
+import Page from '../layouts/Page.astro';
+import { VIDEO_CALL_URL } from '../data/booking';
+import { SITE } from '../data/schema';
+
+const rows = [
+  ['Carpet fitted – standard room', 'from £65', 'Laid on underlay and gripper, stretched tight, edges finished neatly'],
+  ['Stairs & landing', 'from £95', 'Fitted stairs or a stair runner with rods or tacks, centred and straight'],
+  ['Gripper & underlay fitting', 'included', 'Fitting is in the price; the underlay and gripper themselves are charged at cost'],
+  ['Carpet', 'yours, or at cost', 'Bring your own, or we source it for you at cost – no mark-up'],
+  ['Doors trimmed, door bars fitted', 'agreed in the quote', 'So doors clear the new carpet and edges meet other floors cleanly'],
+  ['Visit to measure', '£30', 'Comes off the bill if you go ahead. A video-call quote is free'],
+];
+const faqs = [
+  { q: 'How much does carpet fitting cost in London?', a: 'At Fettle, fitting starts from £65 for a standard room and from £95 for stairs and a landing. Fitting the gripper and underlay is included in that price; the carpet, underlay and gripper themselves are either supplied by you or sourced by us at cost. There’s no travel charge.' },
+  { q: 'Does the price include underlay and gripper?', a: 'The work of fitting them is included. The materials are separate: you can buy them with your carpet, or we can source them at cost and agree the figure with you before we start.' },
+  { q: 'Can I buy my own carpet and have you fit it?', a: 'Yes – plenty of people do. We’ll measure first so you order the right amount, check the carpet when it arrives and fit it. If you’d rather not shop around, we can source it for you at cost.' },
+  { q: 'How much does it cost to carpet stairs?', a: 'Stairs and a landing start from £95 to fit. Winding stairs, half-landings and runners with rods take longer than a straight flight with a fitted carpet, so we confirm the exact price after seeing the staircase on a video call or a visit.' },
+  { q: 'Do you lift the old carpet?', a: 'Yes. We lift the old carpet, underlay and staples and get the floor ready before the new carpet goes down. Tell us when you book so it’s included in the quote.' },
+  { q: 'How do I get an exact price?', a: 'Send us photos of the rooms and stairs with rough measurements, or book a free 10-minute video call. We can usually give a fixed price there and then, or measure properly on a £30 visit that comes off the job.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'What does carpet fitting cost in London? – 2026 guide', datePublished: '2026-12-06', dateModified: '2026-12-06', author: { '@type': 'Person', name: 'Ilia Koniukhovskii' }, publisher: { '@id': `${SITE}/#business` }, mainEntityOfPage: `${SITE}/carpet-fitting-cost-london` },
+];
+const cell = 'padding:10px 8px;border-bottom:1px solid rgba(43,39,35,.15)';
+const head = 'text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink)';
+---
+
+<Page title="Carpet Fitting Cost in London (2026) – Rooms & Stairs | Fettle London" description="What carpet fitting costs in London in 2026: a standard room from £65, stairs and landing from £95, gripper and underlay fitting included. Your carpet or ours at cost. No travel charge.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Price guide · updated December 2026</p>
+      <h1>What does carpet fitting cost in London?</h1>
+      <p class="lede">Our real prices for fitting carpet in rooms and on stairs, what underlay and gripper are for, and how to avoid paying for carpet you don’t need.</p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      <div class="prose">
+        <h2>The short answer</h2>
+        <p>With us, carpet fitting is <strong>from £65 for a standard room</strong> and <strong>from £95 for stairs and a landing</strong>. That price covers fitting the gripper and underlay as well as the carpet itself, stretched tight with neat edges.</p>
+        <p>Materials are separate and never marked up: bring your own carpet, or we’ll <strong>source it at cost</strong>, along with the underlay and gripper. There’s <strong>no travel charge</strong> anywhere we cover, and you get a fixed price before we start.</p>
+      </div>
+
+      <div class="area-section">
+        <h2>Carpet fitting prices at a glance</h2>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:16px">
+            <thead><tr><th style={head}>Job</th><th style={head}>Price</th><th style={head}>Notes</th></tr></thead>
+            <tbody>
+              {rows.map(([job, price, note]) => (
+                <tr><td style={cell}><strong>{job}</strong></td><td style={`${cell};white-space:nowrap;color:var(--rust)`}>{price}</td><td style={`${cell};color:var(--ink-60)`}>{note}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2>What you’re paying for in a room</h2>
+        <p>A well-fitted carpet has three layers working together, and each one matters.</p>
+        <p><strong>Gripper.</strong> Thin wooden strips with angled pins, fixed around the edge of the room just in from the skirting. The carpet is stretched over them and the pins hold it taut. Without proper gripper, carpet ripples and creeps within months. On timber floorboards it’s nailed down; on concrete, common in purpose-built flats, it’s fixed with masonry nails or adhesive.</p>
+        <p><strong>Underlay.</strong> The cushion between the floor and the carpet. Good underlay makes a carpet feel softer, wear more slowly and keep in more warmth and sound – worth thinking about in a flat with neighbours below. It’s laid inside the gripper, joined neatly, and stapled or taped down.</p>
+        <p><strong>The carpet.</strong> Cut a little oversize, stretched across the room with a power stretcher or knee kicker, hooked onto the gripper and tucked down behind it for a clean edge at the skirting. Any joins are placed where they’ll be seen least, away from doorways and the main walking line.</p>
+
+        <h2>Stairs and runners</h2>
+        <p>Stairs take longer than a room of the same area: every tread and riser is fitted and tucked by hand, and the carpet has to sit straight from top to bottom. That’s why stairs and a landing are priced separately, <strong>from £95</strong>.</p>
+        <p><strong>Fitted stairs</strong> are carpeted wall to wall, the warmest and quietest option. <strong>Stair runners</strong> leave a strip of painted or varnished wood showing on each side and are held with stair rods or tacks – a popular choice in Victorian and Edwardian houses with good original treads. A straight flight is quicker than winding stairs or a half-landing, so we confirm the exact price once we’ve seen the staircase.</p>
+
+        <h2>Doors, thresholds and the old carpet</h2>
+        <p>New carpet and underlay are often thicker than what was there before, so doors that cleared the old carpet can start to drag. We trim doors where needed and fit door bars so the carpet meets tiles, wood or another carpet cleanly. We also lift the old carpet, underlay and staples and get the floor ready – just tell us when you book so it’s in the quote.</p>
+
+        <h2>Buying the right amount</h2>
+        <p>Carpet usually comes off the roll in fixed widths, so a room that’s slightly wider than the roll needs a join – or a wider roll and more offcut. Measure carefully, or let us do it: we measure rooms and stairs properly so you order the right amount and nothing goes to waste. If you’re buying yourself, tell the shop it’s for stairs as well, as stair fitting needs extra length for each step.</p>
+
+        <h2>How to keep the cost down</h2>
+        <p>Do rooms and stairs in one visit rather than separately. Clear small furniture and anything fragile before we arrive. If the carpets you’re keeping just look tired, <a href="/services/carpet-cleaning">carpet cleaning</a> from £45 a room might be all they need. And if there are other jobs waiting – a door that sticks, a shelf to go up – our handyman time is <strong>from £140 for a half day</strong>. See every rate in the <a href="/handyman-prices-london">London handyman price guide</a> or on the <a href="/services/carpet-fitting">carpet fitting</a> page.</p>
+        <p>We work Monday to Saturday, 8am–9pm, and we’re fully insured.</p>
+      </div>
+
+      <div class="area-section">
+        <h2>Questions</h2>
+        {faqs.map((f) => (
+          <details class="card" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:600">{f.q}</summary><p style="margin:10px 0 0">{f.a}</p></details>
+        ))}
+      </div>
+
+      <div class="area-section" style="text-align:center">
+        <p style="margin:0 0 18px;color:var(--ink-60)">Want an exact price? Show us the rooms and stairs on a free 10-minute video call and get a fixed quote.</p>
+        <p style="margin:0"><a class="btn primary" href={VIDEO_CALL_URL} target="_blank" rel="noopener">Book a free video call</a> &nbsp; <a class="btn secondary" href="/contact">Get a quote</a></p>
+      </div>
+    </div>
+  </section>
+</Page>

@@ -315,6 +315,7 @@ const ALL_SERVICES: Service[] = [
       { title: 'Doors & windows', text: 'Hinges, handles and seals kept working smoothly.' },
       { title: 'The running list', text: 'Whatever else has come up since the last visit.' },
     ],
+    guide: { href: '/landlord-maintenance-checklist-london', label: 'Landlord maintenance checklist for London rentals – between-tenancy guide' },
   },
 ];
 

@@ -1,0 +1,104 @@
+---
+import Page from '../layouts/Page.astro';
+import { VIDEO_CALL_URL } from '../data/booking';
+import { SITE } from '../data/schema';
+
+const rows = [
+  ['End of tenancy clean', 'studio £180 · 1-bed £220 · 2-bed £280', 'Carpets included, free re-clean if the agent flags anything within 48 hours'],
+  ['Handyman – half day', 'from £140', 'Doors, handles, sealant, shelves, blinds, filling and touch-ups – several jobs in one visit'],
+  ['Handyman – full day', 'from £260', 'A long between-tenancy list'],
+  ['Room painted (walls & ceiling)', 'from £260', 'Filling, sanding, two coats'],
+  ['Light fitting swapped', 'from £65', 'By our certified electrician'],
+  ['Extra socket', 'from £120', 'Including USB sockets'],
+  ['Carpet cleaning', 'from £45 a room', 'If you’re not booking the full clean'],
+  ['Carpet fitted', 'from £65 a room', 'Carpet at cost or your own'],
+  ['Garden tidy-up', 'from £95', 'Half day'],
+  ['Visit to see the property', '£30', 'Comes off the bill if you go ahead. A video-call quote is free'],
+];
+const faqs = [
+  { q: 'What should a landlord check between tenancies?', a: 'Go room by room: doors, windows and locks; taps, sealant and leaks in the kitchen and bathroom; lights, sockets and alarms; walls, floors and carpets; and the garden or outside space. Then check the legal paperwork – gas safety record, electrical report, alarms and EPC – is in date before the new tenant moves in.' },
+  { q: 'How long does a between-tenancy turnaround take?', a: 'For a typical London flat, an end of tenancy clean is usually one day, and a list of small repairs often fits into a half or full day. Painting adds a day or two depending on how many rooms. Booking the repairs before the clean means the cleaners finish last and the flat is photographed spotless.' },
+  { q: 'Can you do the clean and the repairs in one booking?', a: 'Yes. We do end of tenancy cleaning, handyman work, painting, carpets, plumbing and lights and sockets, so one team can work through the whole list. Every job is priced before we start.' },
+  { q: 'Do you do gas safety certificates?', a: 'No – we don’t do any gas work. Your gas safety check needs a Gas Safe registered engineer. We can work around their visit and handle everything else on the list.' },
+  { q: 'Do you work with letting agents?', a: 'Yes. Agents and property managers can get a free ready-to-let check on a property between tenants, with photos and fixed prices the same day. See our page for agents and landlords.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Landlord maintenance checklist for London rentals – between tenancies', datePublished: '2026-12-07', dateModified: '2026-12-07', author: { '@type': 'Person', name: 'Ilia Koniukhovskii' }, publisher: { '@id': `${SITE}/#business` }, mainEntityOfPage: `${SITE}/landlord-maintenance-checklist-london` },
+];
+const cell = 'padding:10px 8px;border-bottom:1px solid rgba(43,39,35,.15)';
+const head = 'text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink)';
+---
+
+<Page title="Landlord Maintenance Checklist London – Between Tenancies | Fettle London" description="A room-by-room landlord checklist for London rentals between tenancies: repairs, cleaning, safety paperwork and what it costs. Clean from £180, handyman half day from £140.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Landlord guide · updated December 2026</p>
+      <h1>Landlord maintenance checklist for London rentals</h1>
+      <p class="lede">What to check, fix and clean between one tenant moving out and the next moving in – room by room, with our real prices for the jobs that usually turn up.</p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      <div class="prose">
+        <h2>The short version</h2>
+        <p>The gap between tenancies is the cheapest time to fix things: the flat is empty, nobody needs to be home, and every small repair you make now is one fewer call mid-tenancy. Walk through the property with this list, note everything, then book the repairs first and the clean last, so the flat is handed over and photographed at its best.</p>
+        <p>With us, a <strong>half day of handyman work is from £140</strong>, an <strong>end of tenancy clean from £180</strong> for a studio, and there’s <strong>no travel charge</strong> anywhere we cover.</p>
+
+        <h2>Front door, windows and locks</h2>
+        <p>Check the front door closes and locks without being pushed, and that every key you’re handing over works. Test window locks and restrictors, especially on upper floors, and make sure sash windows open and stay up. Look for draughts, broken seals and condensation between double-glazed panes. Note any letterplate, door closer or handle that’s loose.</p>
+
+        <h2>Kitchen</h2>
+        <p>Run every tap and look underneath the sink for drips or damp. Check the sealant behind the worktop and sink – black, split or peeling sealant lets water get behind units. Open every cupboard and drawer: hinges drop and drawer runners break with heavy use. Check the extractor works and the hob and oven are clean enough to be photographed. A tired splashback can be re-tiled from £160.</p>
+
+        <h2>Bathroom</h2>
+        <p>This is where small problems become expensive. Check the sealant around the bath, shower tray and basin, and the grout between tiles. Flush the toilet and listen for it running on. Look for mould on ceilings and around windows, and check the extractor fan clears steam. Run the shower and look for slow drainage. Dripping taps and running toilets are usually quick fixes, but left for a whole tenancy they can damage the floor and the flat below.</p>
+
+        <h2>Lights, sockets and alarms</h2>
+        <p>Switch on every light and replace dead bulbs. Note any socket or switch that’s cracked, scorched or loose – our certified electrician swaps light fittings <strong>from £65</strong> and adds sockets <strong>from £120</strong>. Test every smoke alarm and carbon monoxide alarm and write down the date you did it.</p>
+
+        <h2>Walls, floors and carpets</h2>
+        <p>Fill picture-hook holes and patch scuffs, then decide whether a touch-up is enough or a room needs repainting – two coats on walls and ceiling start from £260 a room. Check skirting boards and door frames for knocks. Look at carpets for stains and wear: a deep clean from £45 a room often saves replacing them, and when they do need replacing, fitting starts from £65 a room.</p>
+
+        <h2>Outside</h2>
+        <p>If the property has a garden, cut it back before viewings – a garden tidy-up is from £95 for a half day. Check fences and gates, clear leaves from paths and drains, and look at gutters if you can see them from the ground. Overflowing gutters are a common cause of damp patches inside London terraces.</p>
+
+        <h2>The paperwork</h2>
+        <p>Repairs are only half the job. Before a new tenancy in England, landlords need, among other things, an up-to-date <strong>gas safety record</strong> from a Gas Safe registered engineer, a current <strong>electrical installation condition report (EICR)</strong>, working <strong>smoke alarms on every storey</strong> and <strong>carbon monoxide alarms</strong> where required, and a valid <strong>energy performance certificate</strong>. Rules change, so check the current government guidance or ask your letting agent. We don’t do gas work, but we’re happy to work around your engineer’s visit.</p>
+
+        <h2>Doing it in one go</h2>
+        <p>The quickest turnaround is one visit for the repairs and one for the clean, with the clean last. We do both, plus painting, carpets, plumbing and lights and sockets, so one team can clear the whole list. Our end of tenancy clean includes the carpets and comes with a free re-clean if the agent flags anything within 48 hours. See the full rates in the <a href="/handyman-prices-london">London handyman price guide</a> and the <a href="/end-of-tenancy-cleaning-cost-london">end of tenancy cleaning cost guide</a>.</p>
+        <p>Letting agents, block managers and landlords with several properties can get a <a href="/trade">free ready-to-let check</a>, with photos and fixed prices the same day. For homes you keep an eye on all year, our <a href="/membership">maintenance plans</a> start at £29 a month.</p>
+        <p>We work Monday to Saturday, 8am–9pm, and we’re fully insured.</p>
+      </div>
+
+      <div class="area-section">
+        <h2>What the usual between-tenancy jobs cost</h2>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:16px">
+            <thead><tr><th style={head}>Job</th><th style={head}>Price</th><th style={head}>Notes</th></tr></thead>
+            <tbody>
+              {rows.map(([job, price, note]) => (
+                <tr><td style={cell}><strong>{job}</strong></td><td style={`${cell};white-space:nowrap;color:var(--rust)`}>{price}</td><td style={`${cell};color:var(--ink-60)`}>{note}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="area-section">
+        <h2>Questions</h2>
+        {faqs.map((f) => (
+          <details class="card" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:600">{f.q}</summary><p style="margin:10px 0 0">{f.a}</p></details>
+        ))}
+      </div>
+
+      <div class="area-section" style="text-align:center">
+        <p style="margin:0 0 18px;color:var(--ink-60)">Send us your list or walk us round the flat on a free 10-minute video call, and get a fixed price for the lot.</p>
+        <p style="margin:0"><a class="btn primary" href={VIDEO_CALL_URL} target="_blank" rel="noopener">Book a free video call</a> &nbsp; <a class="btn secondary" href="/contact">Get a quote</a></p>
+      </div>
+    </div>
+  </section>
+</Page>

@@ -101,6 +101,7 @@ const ALL_SERVICES: Service[] = [
       { title: 'Showers & sealant', text: 'Shower fixes and tired silicone cut out and resealed.' },
     ],
     note: 'We don’t do gas work or boilers. For those you need a Gas Safe registered engineer.',
+    guide: { href: '/bleed-a-radiator-guide', label: 'How to bleed a radiator – step-by-step guide' },
   },
   {
     slug: 'electrical',

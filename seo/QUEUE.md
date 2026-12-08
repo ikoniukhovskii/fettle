@@ -10,7 +10,7 @@
 - [x] /tv-mounting-cost-london – wall types (brick, plasterboard, lath & plaster), hiding cables, price (5 Dec 2026)
 - [x] /carpet-fitting-cost-london – per room, stairs, underlay, gripper (6 Dec 2026)
 - [x] /landlord-maintenance-checklist-london – between-tenancy checklist (links to /trade) (7 Dec 2026)
-- [ ] /bleed-a-radiator-guide – step-by-step how-to (links to plumbing service)
+- [x] /bleed-a-radiator-guide – step-by-step how-to (links to plumbing service) (8 Dec 2026)
 
 ## Area pages to deepen (add 2–3 unique paragraphs: housing stock, streets, typical problems, local tips; keep facts true)
 # Reordered 2026-12-07 from Search Console (most impressions × worst position first)

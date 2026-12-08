@@ -1,0 +1,86 @@
+---
+import Page from '../layouts/Page.astro';
+import { VIDEO_CALL_URL } from '../data/booking';
+import { SITE } from '../data/schema';
+
+const steps = [
+  ['Turn the heating off', 'Let the radiators cool for half an hour. Hot water can spit out, and with the pump running you can draw more air in.'],
+  ['Get a radiator key and a cloth', 'Most radiators take a small square radiator key from any hardware shop; some have a slotted vent for a flat screwdriver. Hold a cloth under the valve.'],
+  ['Find the bleed valve', 'It’s the small square or slotted fitting at one of the top corners.'],
+  ['Open it a quarter to half a turn', 'Turn anticlockwise slowly and listen for a hiss. Don’t go further – the pin can come out.'],
+  ['Close it as soon as water appears', 'When the hiss stops and water runs steadily, turn clockwise until snug – firm, not forced.'],
+  ['Repeat on the other radiators', 'Do every radiator that was cold at the top.'],
+  ['Check the boiler pressure', 'Bleeding lets a little water out, so the pressure on a sealed system can drop. Look at the gauge on the boiler and compare it with the range in the boiler’s manual.'],
+  ['Turn the heating back on and feel the radiators', 'Give it 20 minutes, then check each one is warm from top to bottom.'],
+];
+const faqs = [
+  { q: 'How do I know if a radiator needs bleeding?', a: 'The classic sign is a radiator that’s warm at the bottom but cold at the top, because trapped air sits at the highest point. You may also hear gurgling or trickling in the pipes when the heating comes on. If a radiator is cold at the bottom and warm at the top, that usually means sludge, which bleeding won’t fix.' },
+  { q: 'Which radiator should I bleed first?', a: 'A common approach is to start on the lowest floor with the radiator furthest from the boiler and work towards it, then do the same upstairs. In practice, the order matters less than bleeding every radiator that has a cold top, with the heating off.' },
+  { q: 'Do I need to top up the boiler pressure after bleeding?', a: 'Sometimes. On a sealed system (most combi boilers) bleeding lets out a little water and the pressure can fall below the boiler’s working range. Your boiler’s manual explains how to top it up. If it keeps dropping, or you’re unsure, call a Gas Safe registered engineer – we don’t do gas or boiler work.' },
+  { q: 'How often should radiators be bled?', a: 'Many people do it once a year in early autumn, before the heating is on full time, and again whenever a radiator shows a cold top. If one needs bleeding every few weeks, air is getting into the system and it’s worth having a plumber look.' },
+  { q: 'Can Fettle bleed and balance my radiators?', a: 'Yes. Sergio, our own plumber, bleeds and balances radiators, swaps radiator valves and fixes leaks at valves and joints. It’s booked as a half day from £140, usually alongside other small plumbing jobs, with no travel charge.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'How to bleed a radiator – a step-by-step guide', datePublished: '2026-12-08', dateModified: '2026-12-08', author: { '@type': 'Person', name: 'Ilia Koniukhovskii' }, publisher: { '@id': `${SITE}/#business` }, mainEntityOfPage: `${SITE}/bleed-a-radiator-guide` },
+];
+---
+
+<Page title="How to Bleed a Radiator – Step-by-Step Guide | Fettle London" description="How to bleed a radiator safely in eight steps: what you need, how far to turn the key, checking boiler pressure, and when a cold radiator needs a plumber instead.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">How-to guide · updated December 2026</p>
+      <h1>How to bleed a radiator</h1>
+      <p class="lede">A radiator that’s cold at the top is usually full of air. Letting it out takes ten minutes and a radiator key – here’s how to do it safely, and how to tell when the problem is something else.</p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Why radiators need bleeding</h2>
+        <p>Central heating systems slowly collect air – from fresh water added to the system, small leaks, or work done on the pipes. The air rises to the top of the radiators and sits there, so hot water can’t fill them. The result is a radiator that’s warm at the bottom, cold at the top, and a room that never quite heats up. Bleeding simply lets that air out through a small valve.</p>
+        <p>It’s worth doing in early autumn, before the heating goes on for the winter, and any time a radiator shows a cold top.</p>
+
+      </div>
+
+      <div class="area-section">
+        <h2>Step by step</h2>
+        <ol style="padding-left:20px;margin:0">
+          {steps.map(([title, text]) => (
+            <li style="margin-bottom:14px"><strong>{title}.</strong> {text}</li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="prose">
+        <h2>When bleeding doesn’t fix it</h2>
+        <p><strong>Cold at the bottom, warm at the top.</strong> This usually points to sludge – rust and debris that settle in the bottom of the radiator. Bleeding won’t move it; the radiator or system needs flushing.</p>
+        <p><strong>Cold all over.</strong> Check the valves at each end are open. If the radiator has a thermostatic valve (the numbered head), the pin underneath can stick in the closed position, especially after a summer off. A valve that won’t free up may need replacing.</p>
+        <p><strong>Water keeps leaking from the valve.</strong> If the bleed valve won’t seal when closed, or there’s a drip at a valve or joint, don’t leave it. A slow leak can damage floorboards and, in a flat, the ceiling below.</p>
+        <p><strong>The boiler pressure keeps dropping.</strong> A small drop after bleeding is normal. A pressure that keeps falling suggests a leak somewhere, and anything to do with the boiler itself is a job for a Gas Safe registered engineer.</p>
+
+        <h2>Radiators in older London homes</h2>
+        <p>Victorian and Edwardian terraces and mansion flats often have heating systems that have been extended and altered many times – long pipe runs and top-floor radiators are where air usually collects. Some older houses still have an open-vented system with a small tank in the loft rather than a pressure gauge on the boiler; bleeding works the same way, but you won’t need to top up the pressure.</p>
+
+        <h2>If you’d rather we did it</h2>
+        <p>Sergio, our own plumber, bleeds and balances radiators, swaps sticking or leaking radiator valves and fixes drips at joints. Plumbing is booked as a <strong>half day from £140</strong> – plenty of time to go round every radiator and fix a dripping tap or running toilet while he’s there. Materials are charged at cost, there’s <strong>no travel charge</strong>, and if we visit to look first, the <strong>£30 visit comes off the job</strong>. Or show us the problem on a <strong>free 10-minute video call</strong> and get a fixed price there and then.</p>
+        <p>We don’t do gas work or boilers – for those you need a Gas Safe registered engineer. See all our prices in the <a href="/handyman-prices-london">London handyman price guide</a>, or what Sergio covers on our <a href="/services/plumbing">plumbing page</a>.</p>
+        <p>We work Monday to Saturday, 8am–9pm, and we’re fully insured.</p>
+      </div>
+
+      <div class="area-section">
+        <h2>Questions</h2>
+        {faqs.map((f) => (
+          <details class="card" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:600">{f.q}</summary><p style="margin:10px 0 0">{f.a}</p></details>
+        ))}
+      </div>
+
+      <div class="area-section" style="text-align:center">
+        <p style="margin:0 0 18px;color:var(--ink-60)">Radiators still cold? Show us on a free 10-minute video call and get a fixed price.</p>
+        <p style="margin:0"><a class="btn primary" href={VIDEO_CALL_URL} target="_blank" rel="noopener">Book a free video call</a> &nbsp; <a class="btn secondary" href="/contact">Get a quote</a></p>
+      </div>
+    </div>
+  </section>
+</Page>

@@ -79,6 +79,13 @@ const travelLine = travel.halfDayOnly ? 'No travel charge · half-days or longer
         </aside>
       </div>
 
+      {hood.local && hood.local.length > 0 && (
+        <div class="area-section">
+          <h2>Living in {hood.name}</h2>
+          {hood.local.map((para) => <p>{para}</p>)}
+        </div>
+      )}
+
       <div class="area-section">
         <h2>What we’re often asked to do in {hood.name}</h2>
         <p class="sub">The jobs that come up again and again in {hood.name} homes. Anything else on your list, just ask.</p>

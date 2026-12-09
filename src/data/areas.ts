@@ -24,6 +24,7 @@ export type Hood = {
   near: string[]; // neighbouring hood slugs
   outer?: boolean; // "More areas" – drawn as a smaller dot on the map, labelled only when zoomed in
   covers?: string[]; // smaller neighbourhoods this page also answers for (named on the page, for people searching them)
+  local?: string[]; // "Living in <name>" – 2–3 short paragraphs of genuine local detail (streets, housing, typical upkeep)
 };
 
 export const MAIN_REGIONS: Region[] = [
@@ -98,6 +99,11 @@ export const MAIN_HOODS: Hood[] = [
       { title: 'Painting & decorating', text: 'Hallways, stairs and landings – the hardest-working rooms – brought back.' },
       { title: 'Floors & skirting', text: 'Creaky boards fixed, skirting and thresholds replaced, tiles repaired.' },
       { title: 'Carpet cleaning', text: 'Stairs and bedrooms deep cleaned, often in the same visit as other jobs.' },
+    ],
+    local: [
+      'Around Parsons Green the streets are classic late-Victorian terraces, and the Peterborough Estate between the green and the New King’s Road is a conservation area known for its red brick, decorative detailing and original stained glass in the front doors. Further north, the Munster Village streets off Munster Road are tighter rows of two-storey terraces – the kind of house where a loft conversion or a kitchen extension has usually already happened.',
+      'Down towards the river, Sands End mixes older terraced streets with the newer blocks around Imperial Wharf and Chelsea Harbour. The terraces want period care – sash windows that stick, cast-iron gutters, cracked plaster on lath ceilings and front paths that heave – while the flats are more often about mounting, sealant, extractor fans and the small snags that never got fixed.',
+      'If you live in one of Fulham’s conservation areas, it’s worth checking with Hammersmith & Fulham Council before changing anything on the front of the house, such as windows, doors or railings. For repairs we work like for like, so a sash gets eased and re-corded rather than swapped, and the street keeps the look it’s known for.',
     ],
     near: ['chelsea', 'earls-court', 'putney', 'hammersmith', 'wandsworth'],
   },

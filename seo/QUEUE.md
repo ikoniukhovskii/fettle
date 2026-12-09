@@ -14,7 +14,7 @@
 
 ## Area pages to deepen (add 2–3 unique paragraphs: housing stock, streets, typical problems, local tips; keep facts true)
 # Reordered 2026-12-07 from Search Console (most impressions × worst position first)
-- [ ] fulham (137 impressions across "handyman fulham"/"fulham handyman", position 79 – Parsons Green, Munster Village, Sands End streets)
+- [x] fulham (137 impressions across "handyman fulham"/"fulham handyman", position 79 – Parsons Green, Munster Village, Sands End streets) (9 Dec 2026)
 - [ ] wimbledon (51 impressions, pos 81)
 - [ ] chelsea (47 impressions incl. "property maintenance chelsea", pos 57–73)
 - [ ] kensington (44 impressions, pos 62)

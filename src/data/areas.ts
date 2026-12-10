@@ -194,6 +194,11 @@ export const MAIN_HOODS: Hood[] = [
       { title: 'Bathrooms & plumbing', text: 'Resealing, grout, taps, running toilets and radiators – no gas.' },
       { title: 'Decorating', text: 'Walls, ceilings and woodwork painted with proper prep, dust sheets down.' },
     ],
+    local: [
+      'Up the hill, Wimbledon Village and the roads around the Common are some of the largest period houses in south-west London – Victorian and Edwardian villas with tall sash windows, tiled paths, timber porches and big back gardens. Much of this part of Wimbledon is covered by conservation areas, as is Merton Park, the leafy Edwardian garden-suburb estate laid out by John Innes, so original features are worth looking after rather than replacing.',
+      'Between Wimbledon Park and Southfields station, the Southfields “Grid” is street after street of Edwardian terraces, many already extended into the loft or out at the back. These houses tend to need the same things: sashes that stick or rattle, cracked plaster on older ceilings, tired bathroom sealant, radiators that need bleeding before winter, and fences and gates that take a beating in the wind.',
+      'Big trees and big gardens mean gutters fill quickly every autumn, and patios and paths go green over the winter. Before changing anything on the front of a house – windows, doors, walls or railings – it’s worth checking with Merton Council (or Wandsworth Council, for Southfields and Earlsfield). For repairs we work like for like, so the house keeps its character.',
+    ],
     near: ['wandsworth', 'putney', 'fulham', 'clapham'],
     covers: ['Wimbledon Village', 'Wimbledon Park', 'Raynes Park', 'Southfields', 'Earlsfield', 'Merton Park', 'Colliers Wood', 'and nearby Morden, New Malden and Kingston'],
   },

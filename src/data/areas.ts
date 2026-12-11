@@ -77,6 +77,11 @@ export const MAIN_HOODS: Hood[] = [
       { title: 'Seasonal look-over', text: 'Gutters, radiators and the small things checked before winter sets in.' },
       { title: 'End of tenancy', text: 'Flats handed back spotless, with the touch-ups agents look for done in the same visit.' },
     ],
+    local: [
+      'Chelsea changes character every few streets. Around Sloane Square and Cadogan Square it’s tall red-brick Victorian houses, most now split into flats; along Cheyne Walk and the lanes behind it are Georgian houses, many of them listed; and off the King’s Road, squares like Paultons Square are lined with neat early-Victorian terraces. Between them sit red-brick mansion blocks and quiet mews.',
+      'West of Beaufort Street, in SW10 – our own patch – the tall stucco and brick houses around Redcliffe Square are mostly divided into flats, and down towards World’s End and Lots Road older terraces sit next to estates and newer riverside blocks. The work follows the buildings: sash windows that stick or rattle, cracked lath-and-plaster ceilings, damp patches and blocked lightwell drains in lower-ground flats, and in mansion blocks, plumbing and sealant jobs done within the building’s rules on working hours.',
+      'Most of Chelsea is covered by conservation areas, and listed homes can need consent even for some changes inside. Before altering windows, doors, railings or anything on the front, check with Kensington and Chelsea Council. Our work stays on the repair side of that line – easing and re-cording sashes, patching plaster like for like – so the house keeps the details it’s known for.',
+    ],
     near: ['fulham', 'south-kensington', 'earls-court', 'battersea', 'belgravia'],
   },
   {

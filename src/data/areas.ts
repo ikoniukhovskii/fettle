@@ -252,6 +252,11 @@ export const MAIN_HOODS: Hood[] = [
       { title: 'Seasonal maintenance', text: 'Each season’s checks so the house stays in fine fettle.' },
       { title: 'Carpets & rugs', text: 'Carpets and rugs deep cleaned and left to dry quickly.' },
     ],
+    local: [
+      'Kensington is one of the oldest parts of west London, and the houses show it. Just off the High Street, Kensington Square dates back to the late 17th century; a few streets west, Edwardes Square is a Regency square of brick terraces around a private garden. North of the High Street, the Phillimore Estate and the streets climbing up Campden Hill are mostly tall Victorian houses, many now divided into flats, with red-brick mansion blocks around Kensington Court and mews tucked in behind the main roads.',
+      'The upkeep follows the age of the buildings. Painted stucco fronts and window sills need regular attention to keep water out, sash windows stick, rattle or lose their cords, and high lath-and-plaster ceilings crack and need careful patching before they’re painted. In the mansion blocks it’s more often taps, sealant, radiators and doors, booked around the porter and the building’s working hours.',
+      'Most of Kensington sits in conservation areas, and many houses are listed, so before changing windows, doors, railings or anything else on the front, check with Kensington and Chelsea Council first. Our work stays on the repair side: sashes eased and re-corded, plaster and woodwork made good like for like, and pictures and lights hung safely at height without damaging original cornicing.',
+    ],
     near: ['south-kensington', 'earls-court', 'holland-park', 'notting-hill', 'chelsea'],
   },
   {

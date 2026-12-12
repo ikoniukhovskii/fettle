@@ -17,7 +17,7 @@
 - [x] fulham (137 impressions across "handyman fulham"/"fulham handyman", position 79 – Parsons Green, Munster Village, Sands End streets) (9 Dec 2026)
 - [x] wimbledon (51 impressions, pos 81) (10 Dec 2026)
 - [x] chelsea (47 impressions incl. "property maintenance chelsea", pos 57–73) (11 Dec 2026)
-- [ ] kensington (44 impressions, pos 62)
+- [x] kensington (44 impressions, pos 62) (12 Dec 2026)
 - [ ] battersea (57 impressions across 5 queries, pos 15–76)
 - [ ] putney (18 impressions, pos 16)
 - [ ] south-kensington (6 impressions, pos 43)

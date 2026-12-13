@@ -18,7 +18,7 @@
 - [x] wimbledon (51 impressions, pos 81) (10 Dec 2026)
 - [x] chelsea (47 impressions incl. "property maintenance chelsea", pos 57–73) (11 Dec 2026)
 - [x] kensington (44 impressions, pos 62) (12 Dec 2026)
-- [ ] battersea (57 impressions across 5 queries, pos 15–76)
+- [x] battersea (57 impressions across 5 queries, pos 15–76) (13 Dec 2026)
 - [ ] putney (18 impressions, pos 16)
 - [ ] south-kensington (6 impressions, pos 43)
 - [ ] earls-court (9 impressions, pos 14 – nearly there)

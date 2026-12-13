@@ -133,6 +133,11 @@ export const MAIN_HOODS: Hood[] = [
       { title: 'Painting', text: 'Rooms, woodwork and whole flats repainted between tenants or before a sale.' },
       { title: 'End of tenancy', text: 'Deep clean, carpets and the small repairs, so you get your deposit back.' },
     ],
+    local: [
+      'Facing Battersea Park, the long red-brick mansion blocks of Prince of Wales Drive and Albert Bridge Road are some of the area’s best-known flats – high ceilings, big sash windows and shared hallways. South of the railway, the streets “between the commons” – the stretch between Clapham Common and Wandsworth Common, around Northcote Road – are row after row of Victorian family terraces, most with a loft or kitchen extension added along the way.',
+      'Near Lavender Hill, the Shaftesbury Park Estate is a conservation area of small two-storey terraced cottages, built in the 1870s as homes for working families and still known for their neat, matching fronts. Along the river, the flats around Battersea Power Station and Nine Elms are a different world again: concrete walls and fittings that need the right fixings rather than a quick plug and screw.',
+      'The work follows the buildings. In the terraces and mansion blocks it’s sash windows that stick or rattle, cracked plaster, tired floorboards and old plumbing; in the newer blocks it’s mounting, sealant, extractor fans and the snags that outlasted the defects period. If your home is in one of Battersea’s conservation areas, check with Wandsworth Council before changing windows, doors or anything on the front – our repairs stay like for like.',
+    ],
     near: ['chelsea', 'clapham', 'wandsworth', 'pimlico', 'fulham'],
   },
   {

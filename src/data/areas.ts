@@ -160,6 +160,11 @@ export const MAIN_HOODS: Hood[] = [
       { title: 'Plumbing', text: 'Taps, toilets, radiators and leaks – everyday plumbing, no gas.' },
       { title: 'Decorating', text: 'Walls, ceilings and woodwork painted with proper prep.' },
     ],
+    local: [
+      'Along the Embankment, Putney is the home of London rowing – the boathouses line the river by Putney Bridge, and it’s where the Boat Race starts each spring. Just upstream, the houses of Deodar Road back straight onto the Thames, while the streets between the Lower Richmond Road and the Upper Richmond Road are mostly Victorian and Edwardian terraces and semis, many with long back gardens.',
+      'West Putney, up the hill towards Putney Heath, is the leafier side: large late-Victorian and Edwardian family houses on wide streets, plenty of them now split into flats or mansion-style conversions. Bigger houses with bigger gardens bring their own list – tall sash windows, cast-iron gutters and downpipes under the trees, garden walls, fences and gates that take a beating in winter storms.',
+      'Much of Putney sits in conservation areas, including the riverside and West Putney, so check with Wandsworth Council before changing windows, doors, front walls or railings. For repairs we work like for like – a sash eased and re-corded, a fence panel matched, a gutter section replaced in kind – so the house keeps its character.',
+    ],
     near: ['fulham', 'wandsworth', 'wimbledon', 'hammersmith'],
   },
   {

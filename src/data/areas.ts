@@ -290,6 +290,11 @@ export const MAIN_HOODS: Hood[] = [
       { title: 'Hanging & fitting', text: 'Art, mirrors, shelves and curtains hung at the right height.' },
       { title: 'Flooring', text: 'Floorboards, thresholds and tiled floors repaired.' },
     ],
+    local: [
+      'South Kensington is museum country: the Natural History Museum, the Science Museum and the V&A all sit within a few minutes’ walk of the Tube. Around them are some of London’s best-known Victorian streets – the early-Victorian terraces of Thurloe Square and Pelham Crescent, the white stucco and porticoes of Onslow Square and Onslow Gardens, and the tall houses along Queen’s Gate. Off to the west, Harrington Gardens breaks the pattern with ornate red-brick houses and stepped Dutch-style gables.',
+      'Most of the big houses are now flats, and that shapes the work. First-floor flats have very high ceilings and tall sash windows, so hanging a light or a heavy mirror is a proper ladder job with the right fixings for old plaster. Lower-ground flats are more prone to damp patches and blocked lightwell drains, and top floors to leaks from gutters and flat roofs. Many homes are let, so a lot of jobs are the small ones between tenancies – taps, sealant, door locks, touch-up painting.',
+      'Much of the area is in conservation areas and many of the houses are listed. Before changing windows, doors, railings or a stucco front, check with Kensington and Chelsea Council – or Westminster, for some of the streets towards Hyde Park – and, in a flat, with your freeholder or managing agent too. We stick to like-for-like repairs: sashes eased and re-corded, plaster patched, woodwork made good, with the original cornicing left as it was.',
+    ],
     near: ['kensington', 'chelsea', 'earls-court', 'belgravia'],
   },
   {

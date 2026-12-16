@@ -318,6 +318,11 @@ export const MAIN_HOODS: Hood[] = [
       { title: 'Storage', text: 'Shelves, rails and wall-fixed furniture to make small rooms work.' },
       { title: 'Appliances', text: 'Washing machines and dishwashers connected and leak-tested.' },
     ],
+    local: [
+      'Earl’s Court packs several kinds of Victorian street into a small patch. Earl’s Court Square has tall stucco-fronted terraces, while Nevern Square, Barkston Gardens and Bramham Gardens are the later red-brick kind, built around shared gardens. Philbeach Gardens curves round behind Warwick Road, with St Cuthbert’s church part-way along. Tucked behind Earl’s Court Road, around Kenway Road and Child’s Street, is a quieter pocket of small cottages that feels more like a village.',
+      'Very few of the big houses are still one home. Most were split into flats and studios over the years, so kitchens and bathrooms often sit where there was never meant to be one – long pipe runs, boxed-in wastes and bathrooms with no window. That’s why we see so much failed sealant, slow drainage and mould on ceilings here. Partition walls are often thin plasterboard next to original lath and plaster, so it’s worth checking what’s behind the paint before hanging a shelf or a TV. A half day, from £140, usually clears several of these small jobs in one visit.',
+      'Plenty of homes here are let, and shared halls and stairs take a battering with every move-in. If you rent, ask your landlord before drilling or painting; if you own a flat, check the lease for what counts as yours and what belongs to the building. Several of the squares are conservation areas, so speak to Kensington and Chelsea Council before changing windows, front doors or railings. Like-for-like repairs – easing a sash, patching plaster, repainting woodwork – are the everyday work we do.',
+    ],
     near: ['kensington', 'fulham', 'chelsea', 'south-kensington'],
   },
   {

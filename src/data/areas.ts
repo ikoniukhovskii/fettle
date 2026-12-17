@@ -237,6 +237,11 @@ export const MAIN_HOODS: Hood[] = [
       { title: 'Doors & locks', text: 'Locks changed between tenants; sticking doors eased.' },
       { title: 'Shelves & mounting', text: 'Shelves, TVs, mirrors and curtain poles put up properly.' },
     ],
+    local: [
+      'Clapham’s oldest streets are up by the Old Town, where Georgian houses stand around The Pavement and along Clapham Common North Side, with Holy Trinity Church on the Common itself. Grafton Square, just behind, is tall mid-Victorian stucco. Head south and the mood changes: the streets either side of Abbeville Road are mostly late-Victorian and Edwardian terraces in brick, with bay windows, tiled paths and small back gardens.',
+      'A good share of those terraces are now flats, and each floor has its own habits. Garden flats tend to get the damp corners, blocked gullies and swollen back doors; top floors get the draughty sashes and the stains that appear when a gutter overflows. In between, it’s usually low water pressure, tired sealant and floorboards that creak over a neighbour’s ceiling. If water is coming through from above, take photos and tell the freeholder or managing agent early – we can fix the plaster and paint, but the source has to be dealt with first.',
+      'Clapham also has a lot of shared rentals, so check-out days come round often. We can do the repairs, the touch-up painting and the clean together: a half day of handyman work is from £140, and an end of tenancy clean is from £220 for a one-bed or from £280 for a two-bed, carpets included. If you own and want to change windows, doors or front railings, check first whether you’re in a conservation area, as much of the Old Town is. Most of Clapham comes under Lambeth Council, but some streets to the west of the Common are in Wandsworth.',
+    ],
     near: ['battersea', 'wandsworth', 'pimlico'],
   },
 

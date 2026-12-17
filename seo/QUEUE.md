@@ -22,5 +22,5 @@
 - [x] putney (18 impressions, pos 16) (14 Dec 2026)
 - [x] south-kensington (6 impressions, pos 43) (15 Dec 2026)
 - [x] earls-court (9 impressions, pos 14 – nearly there) (16 Dec 2026)
-- [ ] clapham (no queries in top 50; pos 71 earlier)
+- [x] clapham (no queries in top 50; pos 71 earlier) (17 Dec 2026)
 - [ ] wandsworth (no queries in top 50; pos 78–85 earlier)

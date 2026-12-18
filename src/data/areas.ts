@@ -187,6 +187,11 @@ export const MAIN_HOODS: Hood[] = [
       { title: 'Gardens', text: 'Fence repairs, gate fixes and tidy-ups.' },
       { title: 'Seasonal check', text: 'A look over the house each season so small things stay small.' },
     ],
+    local: [
+      'Wandsworth Common sets the tone for much of SW18. Off Trinity Road, the “Toast Rack” – Baskerville, Routh, Patten and Nicosia Roads and their neighbours – is a conservation area of large late-Victorian and Edwardian family houses, with red brick, bay windows, timber porches and long gardens. Beyond the Common the streets are mostly Victorian and Edwardian terraces, many already extended into the loft or out at the back, running down towards Earlsfield and Southfields.',
+      'Down in Wandsworth Town it’s a different picture: the River Wandle meets the Thames, the old Ram Brewery site has been redeveloped with new homes and shops, and the riverside is lined with modern apartment blocks. Flats like these rarely need big repairs – it’s more often TVs and shelves on plasterboard walls, extractor fans, bathroom sealant, sticking doors and the small snags that outlast the builder’s defects period.',
+      'In the family houses the list is a familiar one: sash windows that stick or rattle, gutters full of leaves from the Common’s trees, fences and gates that lose a panel in winter storms, and the steady stream of child-proofing, flat-pack and shelving. A half day of handyman work is from £140 and a full day from £260, with materials at cost and no travel charge from our Chelsea base. If your house is in a conservation area, check with Wandsworth Council before changing windows, doors or front walls – our repairs stay like for like.',
+    ],
     near: ['putney', 'battersea', 'clapham', 'wimbledon'],
   },
   {

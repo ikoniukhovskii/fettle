@@ -1,11 +1,280 @@
 ---
-import Base from '../layouts/Base.astro';
-import Home, { FAQS } from '../components/home/Home.jsx';
-import { faqSchema } from '../data/schema';
-import '../styles/home.css';
+// Homepage (preview branch) – London-sign design with real Fettle jobs.
+import Page from '../layouts/Page.astro';
+import { Image } from 'astro:assets';
+import StreetSign from '../components/StreetSign.astro';
+import { SIGNS } from '../data/signs';
+import { SERVICES } from '../data/services';
+import { FAQS } from '../components/home/Home.jsx';
+import { faqSchema, GOOGLE_MAPS_URL } from '../data/schema';
+import { VIDEO_CALL_URL } from '../data/booking';
+import { GOOGLE_REVIEW_URL } from '../data/reviews';
+import '../styles/signs.css';
+import '../styles/home2.css';
+
+import showerBefore from '../assets/img/jobs/shower-before-2.jpg';
+import showerAfter from '../assets/img/jobs/shower-after-2.jpg';
+import showerWide from '../assets/img/jobs/shower-after.jpg';
+import eotBathBefore from '../assets/img/jobs/eot-bath-before.jpg';
+import eotBathAfter from '../assets/img/jobs/eot-bath-after.jpg';
+import eotBedBefore from '../assets/img/jobs/eot-bed-before.jpg';
+import eotBedAfter from '../assets/img/jobs/eot-bed-after.jpg';
+import eotKitchen from '../assets/img/jobs/eot-kitchen-after.jpg';
+
+const PHONE = '07361 854124';
+const TEL = 'tel:+447361854124';
+
+const JOBS = [
+  {
+    sign: { street: 'Canary Wharf', postcode: 'E14', borough: 'London Borough of Tower Hamlets', style: 'lb' as const },
+    area: 'Canary Wharf, E14',
+    title: 'Limestone shower floor, regrouted',
+    text: 'Old grout raked out by hand, the stone cleaned with a stone-safe cleaner and sealed, then regrouted in a colour matched to the tile. Two visits, one fixed price.',
+    before: showerBefore, after: showerAfter,
+    tags: ['Tiling', 'Fixed price', 'Done in 2 visits'],
+  },
+  {
+    sign: { street: 'Battersea', postcode: 'SW11', borough: 'London Borough of Wandsworth', style: 'lb' as const },
+    area: 'Battersea, SW11',
+    title: 'End of tenancy clean, top to bottom',
+    text: 'A flat made ready for the next tenants in a day – bathroom descaled, kitchen and appliances inside and out, every room and floor done for the agent’s check.',
+    before: eotBathBefore, after: eotBathAfter,
+    tags: ['End of tenancy', 'Agent-ready', 'One day'],
+  },
+];
+
+const HOME_SERVICES = SERVICES.slice(0, 8);
+
+const REVIEWS = [
+  { q: 'They knew where our stopcock was before we did. Three winters in and it is the same two faces every time, which is rather the whole point.', who: 'Sarah M.', where: 'N5' },
+  { q: 'A wonky gate, a dripping tap, and a wall that needed making good. One visit, one team, all of it done by lunch and swept up after.', who: 'James & Priya K.', where: 'N6' },
+  { q: 'We have a period house that does not forgive shortcuts. Fettle treat it the way you would hope, quietly and properly, and the price was the price we were told.', who: 'Eleanor W.', where: 'NW3' },
+  { q: 'Dust sheets down, shoes off, radio low. You would hardly know they had been in, apart from the fact everything simply works again.', who: 'Priyanka D.', where: 'N10' },
+  { q: 'What sold me was the once a season look over. They spotted the gutters going before it became a proper job.', who: 'Tom H.', where: 'N5' },
+  { q: 'We came to them the way most people seem to, a neighbour would not stop going on about them. Now we are the ones going on about them.', who: 'Michael R.', where: 'NW3' },
+];
+
+const POSTS = [
+  { place: 'Chelsea', href: '/areas', dir: 'l' },
+  { place: 'Fulham', href: '/areas', dir: 'r' },
+  { place: 'Kensington', href: '/areas', dir: 'l' },
+  { place: 'Battersea', href: '/areas', dir: 'r' },
+  { place: 'Wimbledon', href: '/areas', dir: 'l' },
+  { place: 'Canary Wharf', href: '/areas', dir: 'r' },
+];
 ---
 
-<Base title="Fettle London – Handyman & Home Maintenance in Chelsea & London" description="Fettle London is a small, permanent handyman and home maintenance team based in Chelsea, SW10: painting, plastering, plumbing, cleaning, fences, floors and odd jobs. Free 10-minute video quote.">
+<Page
+  title="Fettle London – Handyman & Home Maintenance in Chelsea & London"
+  description="Fettle London is a small, permanent handyman and home maintenance team based in Chelsea, SW10: painting, plumbing, tiling, end of tenancy cleaning and odd jobs. Fixed prices, no travel charge, free 10-minute video quote."
+>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema(FAQS))} />
-  <Home client:load />
-</Base>
+
+  <!-- HERO: London brick, a Chelsea street sign and the promise -->
+  <section class="h2-hero">
+    <div class="h2-brick" aria-hidden="true"></div>
+    <div class="h2-wrap h2-hero-grid">
+      <div class="h2-hero-copy">
+        <p class="h2-eyebrow">Handyman &amp; home maintenance · Chelsea, SW10</p>
+        <h1>Your home, <span class="h2-script">in fine fettle.</span></h1>
+        <p class="h2-lede">A small London team for the jobs on your list – painting, plumbing, tiling, repairs and end of tenancy cleans. Same faces, a fixed price before we start, and the place swept after.</p>
+        <div class="h2-ctas">
+          <a class="h2-btn h2-btn--rust" href={VIDEO_CALL_URL} target="_blank" rel="noopener">Free 10-minute video quote</a>
+          <a class="h2-btn h2-btn--ghost" href={TEL}>Call {PHONE}</a>
+        </div>
+        <ul class="h2-trust">
+          <li><b>£5m</b> insured</li>
+          <li><b>No</b> travel charge</li>
+          <li><b>Fixed</b> prices</li>
+          <li><a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener"><b>★★★★★</b> on Google</a></li>
+        </ul>
+      </div>
+      <div class="h2-hero-signs" aria-hidden="false">
+        <div class="h2-sign-main"><StreetSign sign={SIGNS.fulhamRoadSW10} /></div>
+        <div class="h2-plaque" role="img" aria-label="Fettle London – keeping London homes in fine fettle since 2023">
+          <span class="h2-plaque-top">Fettle London</span>
+          <span class="h2-plaque-mid">Keeping<br />London homes<br />in fine fettle</span>
+          <span class="h2-plaque-bot">since 2023</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENT JOBS: real photos -->
+  <section class="h2-sec">
+    <div class="h2-wrap">
+      <p class="h2-eyebrow">Our recent jobs</p>
+      <h2 class="h2-h2">Real London homes. Real before and after.</h2>
+      <p class="h2-sub">No stock photos – these are jobs we did this month, shown with the area only.</p>
+      <div class="h2-jobs">
+        {JOBS.map((j) => (
+          <article class="h2-job">
+            <div class="h2-ba">
+              <figure><Image src={j.before} alt={`${j.title} – before`} widths={[420, 700]} sizes="(max-width: 820px) 50vw, 300px" /><figcaption>Before</figcaption></figure>
+              <figure><Image src={j.after} alt={`${j.title} – after`} widths={[420, 700]} sizes="(max-width: 820px) 50vw, 300px" /><figcaption class="is-after">After</figcaption></figure>
+              <div class="h2-job-sign"><StreetSign sign={j.sign} /></div>
+            </div>
+            <div class="h2-job-body">
+              <p class="h2-job-area">{j.area}</p>
+              <h3>{j.title}</h3>
+              <p>{j.text}</p>
+              <ul class="h2-tags">{j.tags.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="h2-strip">
+        <figure><Image src={showerWide} alt="Regrouted limestone shower floor, Canary Wharf" widths={[360, 600]} sizes="(max-width: 820px) 33vw, 240px" /></figure>
+        <figure><Image src={eotBedBefore} alt="Bedroom before an end of tenancy clean, Battersea" widths={[360, 600]} sizes="(max-width: 820px) 33vw, 240px" /><figcaption>Before</figcaption></figure>
+        <figure><Image src={eotBedAfter} alt="Bedroom after an end of tenancy clean, Battersea" widths={[360, 600]} sizes="(max-width: 820px) 33vw, 240px" /><figcaption class="is-after">After</figcaption></figure>
+        <figure><Image src={eotKitchen} alt="Kitchen after an end of tenancy clean, Battersea" widths={[360, 600]} sizes="(max-width: 820px) 33vw, 240px" /></figure>
+      </div>
+      <p class="h2-more"><a href="/social">See more of our work →</a></p>
+    </div>
+  </section>
+
+  <!-- WHAT WE FIX -->
+  <section class="h2-sec h2-sec--paper">
+    <div class="h2-wrap">
+      <p class="h2-eyebrow">What we fix</p>
+      <h2 class="h2-h2">One team for the whole house.</h2>
+      <div class="h2-services">
+        {HOME_SERVICES.map((s) => (
+          <a class="h2-service" href={`/services/${s.slug}`}>
+            <h3>{s.homeTitle}</h3>
+            <p>{s.homeLine}</p>
+            <span class="h2-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+      <p class="h2-more"><a href="/services">All {SERVICES.length} services →</a></p>
+    </div>
+  </section>
+
+  <!-- PRICES + HOW IT WORKS -->
+  <section class="h2-sec">
+    <div class="h2-wrap h2-two">
+      <div>
+        <p class="h2-eyebrow">How it works</p>
+        <h2 class="h2-h2">Three steps, no surprises.</h2>
+        <ol class="h2-steps">
+          <li><b>Show us the job.</b> Book a free 10-minute video call, or send a few photos. If we need to see it in person, a visit is £30 and comes off the job.</li>
+          <li><b>Get a fixed price.</b> You’ll know the total before we start – materials at cost, no travel charge, no Congestion Charge passed on.</li>
+          <li><b>We do it properly.</b> Dust sheets down, the job done, the place swept after. Pay on completion by bank transfer or cash.</li>
+        </ol>
+      </div>
+      <div class="h2-price-board">
+        <p class="h2-board-hdr">Our prices</p>
+        <div class="h2-price"><span>Half day</span><b>from £140</b></div>
+        <div class="h2-price"><span>Full day</span><b>from £260</b></div>
+        <div class="h2-price"><span>End of tenancy clean</span><b>from £180</b></div>
+        <div class="h2-price"><span>Carpet cleaning, per room</span><b>from £45</b></div>
+        <div class="h2-price"><span>Travel</span><b>free</b></div>
+        <a class="h2-board-link" href="/handyman-prices-london">Full London price guide →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINGERPOST: areas -->
+  <section class="h2-sec h2-sec--brick">
+    <div class="h2-wrap h2-two h2-two--center">
+      <div class="h2-fingerpost" role="img" aria-label="Fingerpost: Chelsea, Fulham, Kensington, Battersea, Wimbledon, Canary Wharf">
+        <div class="h2-post"></div>
+        {POSTS.map((p, i) => (
+          <a class={`h2-finger h2-finger--${p.dir}`} href={p.href} style={`--i:${i}`}>{p.place}</a>
+        ))}
+        <div class="h2-post-cap"></div>
+      </div>
+      <div class="h2-area-copy">
+        <p class="h2-eyebrow h2-eyebrow--light">Where we work</p>
+        <h2 class="h2-h2 h2-h2--light">We’re already round the corner.</h2>
+        <p>Based in Chelsea, SW10, we cover west, southwest, central, north and east London – from Fulham and Kensington to Wimbledon, Hampstead and Canary Wharf. No travel charge anywhere we cover.</p>
+        <a class="h2-btn h2-btn--cream" href="/areas">Find your area</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KIND WORDS -->
+  <section class="h2-sec">
+    <div class="h2-wrap">
+      <p class="h2-eyebrow">Kind words</p>
+      <h2 class="h2-h2">What our customers say.</h2>
+      <div class="h2-reviews" id="h2-reviews">
+        {REVIEWS.map((r) => (
+          <figure class="h2-review">
+            <p class="h2-stars" aria-label="5 stars">★★★★★</p>
+            <blockquote>“{r.q}”</blockquote>
+            <figcaption><b>{r.who}</b> · {r.where}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="h2-google">
+        <a class="h2-btn h2-btn--ink" href={GOOGLE_MAPS_URL} target="_blank" rel="noopener">Read our Google reviews</a>
+        <a class="h2-link" href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener">Had a job done? Leave us a review</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIP: Chelsea mews -->
+  <section class="h2-sec h2-sec--paper">
+    <div class="h2-wrap h2-two h2-two--center">
+      <div class="h2-mews" role="img" aria-label="A black front door in a Chelsea mews">
+        <div class="h2-mews-sign"><span>FETTLE MEWS</span><small>SW10</small></div>
+        <div class="h2-door">
+          <i class="h2-fan"></i><i class="h2-knocker"></i><i class="h2-num">10</i>
+        </div>
+        <div class="h2-step"></div>
+      </div>
+      <div>
+        <p class="h2-eyebrow">Membership</p>
+        <h2 class="h2-h2">Same faces, every visit.</h2>
+        <p class="h2-sub">A Fettle membership puts your home on a schedule: regular visits for the small jobs and seasonal checks, priority call-outs and member prices on everything else. Cheaper than calling someone in every time something goes.</p>
+        <p class="h2-from">From <b>£29</b> a month</p>
+        <a class="h2-btn h2-btn--rust" href="/membership">See the plans</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="h2-sec">
+    <div class="h2-wrap h2-faq-wrap">
+      <p class="h2-eyebrow">Questions</p>
+      <h2 class="h2-h2">Good to know.</h2>
+      <div class="h2-faq">
+        {FAQS.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="h2-close">
+    <div class="h2-brick" aria-hidden="true"></div>
+    <div class="h2-wrap h2-close-inner">
+      <div class="h2-close-sign"><StreetSign sign={SIGNS.kingsRoad} /></div>
+      <h2>Got a list? <span class="h2-script">We’ll take it from here.</span></h2>
+      <p>Show us the job on a free 10-minute video call and get a fixed price, usually there and then.</p>
+      <div class="h2-ctas h2-ctas--center">
+        <a class="h2-btn h2-btn--rust" href={VIDEO_CALL_URL} target="_blank" rel="noopener">Book a free video quote</a>
+        <a class="h2-btn h2-btn--cream" href="/contact">Send us a message</a>
+      </div>
+      <p class="h2-close-small">Mon–Sat, 8am–9pm · <a href={TEL}>{PHONE}</a> · hello@fettlelondon.com</p>
+    </div>
+  </section>
+
+  <script>
+    import { fetchPublishedReviews } from '../data/published-reviews';
+    // Reviews published from /send-review appear first, as soon as they're published.
+    fetchPublishedReviews().then((list) => {
+      const box = document.getElementById('h2-reviews');
+      if (!box || !list.length) return;
+      const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+      const html = list.slice(0, 3).map((r) => `<figure class="h2-review h2-review--new"><p class="h2-stars" aria-label="5 stars">★★★★★</p><blockquote>“${esc(r.q)}”</blockquote><figcaption><b>${esc(r.who)}</b>${r.meta ? ' · ' + esc(r.meta) : ''}</figcaption></figure>`).join('');
+      box.insertAdjacentHTML('afterbegin', html);
+    });
+  </script>
+</Page>

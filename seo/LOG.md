@@ -18,3 +18,4 @@
 - 2026-12-17: area /areas/southwest-london/clapham deepened – "Living in Clapham" copy covers the Old Town and North Side Georgian houses, Grafton Square stucco, Abbeville Road terraces, converted-flat upkeep by floor, leaks from above, shared rentals and check-out work with prices, Lambeth / Wandsworth council split and conservation areas
 - 2026-12-18: area /areas/southwest-london/wandsworth deepened – "Living in Wandsworth" copy covers the Common and the Toast Rack conservation area, terraces towards Earlsfield and Southfields, Wandsworth Town riverside flats and the Ram Brewery site, family-house upkeep with prices, checking with Wandsworth Council in conservation areas
 - 2026-12-21: weekly Search Console snapshot saved to seo/RANKINGS.md; queue empty, no page published – asked Ilia for the next topics
+- 2026-12-26: queue still empty, no page published – asked Ilia again for the next topics

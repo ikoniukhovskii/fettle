@@ -19,3 +19,4 @@
 - 2026-12-18: area /areas/southwest-london/wandsworth deepened – "Living in Wandsworth" copy covers the Common and the Toast Rack conservation area, terraces towards Earlsfield and Southfields, Wandsworth Town riverside flats and the Ram Brewery site, family-house upkeep with prices, checking with Wandsworth Council in conservation areas
 - 2026-12-21: weekly Search Console snapshot saved to seo/RANKINGS.md; queue empty, no page published – asked Ilia for the next topics
 - 2026-12-26: queue still empty, no page published – asked Ilia again for the next topics
+- 2026-12-28: Monday snapshot skipped – Chrome on Ilia's iMac not connected, so Search Console couldn't be opened; queue still empty, no page published – asked Ilia for the next topics

@@ -24,3 +24,4 @@
 - 2026-12-30: queue still empty, no page published – asked Ilia for the next topics, suggesting the 6 areas without local copy (Notting Hill, Holland Park, Hammersmith, Pimlico, Belgravia, Westminster)
 - 2026-12-31: queue still empty, no page published – asked Ilia for the next topics
 - 2027-01-01: queue still empty, no page published – asked Ilia for the next topics
+- 2027-01-02: queue still empty, no page published – asked Ilia for the next topics
